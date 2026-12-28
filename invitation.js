@@ -36,6 +36,8 @@ function formatTime(value) {
 
 const data = loadData();
 document.body.className = data.theme || "sage";
+const typography = data.typography || "classic";
+document.body.classList.add("layout-" + typography);
 if (data.background) {
   const invitationMain = document.querySelector("main");
   invitationMain.classList.add("with-background");

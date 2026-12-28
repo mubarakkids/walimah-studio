@@ -53,6 +53,9 @@ function selectInvitation(id, refreshList = true) {
   const background = item.background || "assets/backgrounds/bg1.jpg";
   const backgroundInput = form.querySelector(`input[name="background"][value="${background}"]`);
   if (backgroundInput) backgroundInput.checked = true;
+  const typography = item.typography || "classic";
+  const typographyInput = form.querySelector(`input[name="typography"][value="${typography}"]`);
+  if (typographyInput) typographyInput.checked = true;
   document.querySelectorAll(".theme-card").forEach(card => card.classList.toggle("active", card.dataset.theme === currentTheme));
   document.getElementById("editorTitle").textContent = item.title || "Undangan baru";
   refreshPreview();
@@ -63,6 +66,7 @@ function collectForm() {
   const data = Object.fromEntries(new FormData(document.getElementById("editorForm")).entries());
   data.animations = [...document.querySelectorAll('input[name="animation"]:checked')].map(input => input.value).join(",");
   data.background = document.querySelector('input[name="background"]:checked')?.value || "assets/backgrounds/bg1.jpg";
+  data.typography = document.querySelector('input[name="typography"]:checked')?.value || "classic";
   return { id:selectedId, ...defaults, ...data, theme:currentTheme };
 }
 

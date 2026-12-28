@@ -254,6 +254,22 @@
               </select>
             </label>
           </fieldset>
+          <fieldset class="manual-assets">
+            <legend>Tambah asset manual dari desktop</legend>
+            <label>Background
+              <input type="file" name="manualBackground" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            </label>
+            <label>Bingkai
+              <input type="file" name="manualFrame" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            </label>
+            <label>Foto mempelai
+              <input type="file" name="manualPhoto" accept="image/png,image/jpeg,image/webp">
+            </label>
+            <label>Musik
+              <input type="file" name="manualMusic" accept="audio/mpeg,audio/mp4,audio/ogg">
+            </label>
+            <button class="secondary-button" id="clearManualAssets" type="button">Hapus asset manual</button>
+          </fieldset>
           <fieldset class="animation-picker">
             <legend>Animasi undangan</legend>
             <label><input type="checkbox" name="animation" value="fade" checked> Fade lembut</label>

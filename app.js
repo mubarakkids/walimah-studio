@@ -1,5 +1,6 @@
 const storageKey = "walimah-invitations";
 const selectedKey = "walimah-selected";
+const manualAssetKey = "walimah-manual-assets";
 let invitations = [];
 let selectedId = "";
 let currentTheme = "sage";
@@ -128,6 +129,82 @@ function showToast(message) {
   toast.classList.add("show");
   clearTimeout(showToast.timer);
   showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function readAssetFile(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve("");
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error("File tidak dapat dibaca"));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleManualAsset(inputName, assetType) {
+  const input = document.querySelector(`[name="${inputName}"]`);
+  const file = input?.files?.[0];
+  if (!file) return;
+
+  const limit = assetType === "music" ? 8 * 1024 * 1024 : 6 * 1024 * 1024;
+  if (file.size > limit) {
+    showToast(assetType === "music" ? "Musik maksimal 8 MB" : "Asset gambar maksimal 6 MB");
+    input.value = "";
+    return;
+  }
+
+  const dataUrl = await readAssetFile(file);
+  let assets = {};
+  try { assets = JSON.parse(localStorage.getItem(manualAssetKey) || "{}"); } catch (_) {}
+  assets[assetType] = { name:file.name, type:file.type, dataUrl };
+  localStorage.setItem(manualAssetKey, JSON.stringify(assets));
+
+  if (assetType === "background") {
+    const group = document.querySelector(".background-picker");
+    let option = group.querySelector('input[value="manual:background"]');
+    if (!option) {
+      const label = document.createElement("label");
+      label.innerHTML = '<input type="radio" name="background" value="manual:background"><span class="background-preview"></span><span>Background manual</span>';
+      group.append(label);
+      option = label.querySelector("input");
+    }
+    const preview = option.closest("label").querySelector(".background-preview");
+    preview.style.backgroundImage = `url("${dataUrl}")`;
+    option.checked = true;
+  }
+
+  if (assetType === "frame") {
+    const group = document.querySelector(".frame-picker");
+    let option = group.querySelector('input[value="manual:frame"]');
+    if (!option) {
+      const label = document.createElement("label");
+      label.innerHTML = '<input type="radio" name="frame" value="manual:frame"><span class="frame-preview frame-gold-ornament"></span>';
+      group.append(label);
+      option = label.querySelector("input");
+    }
+    const preview = option.closest("label").querySelector(".frame-preview");
+    preview.style.backgroundImage = `url("${dataUrl}")`;
+    option.checked = true;
+  }
+
+  if (assetType === "photo") {
+    const field = document.querySelector('input[name="photo"]');
+    if (field) field.value = dataUrl;
+  }
+
+  if (assetType === "music") {
+    let field = document.querySelector('input[name="music"]');
+    if (!field) {
+      field = document.createElement("input");
+      field.type = "hidden";
+      field.name = "music";
+      document.getElementById("editorForm").append(field);
+    }
+    field.value = dataUrl;
+  }
+
+  refreshPreview();
+  showToast("Asset manual ditambahkan");
 }
 
 function normalizeImportText(text) {
@@ -265,6 +342,18 @@ document.getElementById("saveButton").addEventListener("click", () => saveInvita
 document.getElementById("newInvitation").addEventListener("click", () => createInvitation());
 document.getElementById("previewButton").addEventListener("click", () => window.open("invitation.html?id=" + encodeURIComponent(selectedId), "_blank"));
 
+document.querySelector('[name="manualBackground"]')?.addEventListener("change", () => handleManualAsset("manualBackground", "background"));
+document.querySelector('[name="manualFrame"]')?.addEventListener("change", () => handleManualAsset("manualFrame", "frame"));
+document.querySelector('[name="manualPhoto"]')?.addEventListener("change", () => handleManualAsset("manualPhoto", "photo"));
+document.querySelector('[name="manualMusic"]')?.addEventListener("change", () => handleManualAsset("manualMusic", "music"));
+document.getElementById("clearManualAssets")?.addEventListener("click", () => {
+  localStorage.removeItem(manualAssetKey);
+  document.querySelectorAll('.manual-assets input[type="file"]').forEach(input => input.value = "");
+  document.querySelector('input[name="background"][value="manual:background"]')?.closest("label")?.remove();
+  document.querySelector('input[name="frame"][value="manual:frame"]')?.closest("label")?.remove();
+  showToast("Asset manual dihapus");
+});
+
 function registerGeneratedAssets() {
   const presets = window.WalimahAssetPresets;
   if (!presets) return;
@@ -301,6 +390,31 @@ function registerGeneratedAssets() {
 }
 
 registerGeneratedAssets();
+
+function restoreManualAssets() {
+  let assets = {};
+  try { assets = JSON.parse(localStorage.getItem(manualAssetKey) || "{}"); } catch (_) {}
+
+  if (assets.background?.dataUrl) {
+    const group = document.querySelector(".background-picker");
+    const label = document.createElement("label");
+    label.innerHTML = '<input type="radio" name="background" value="manual:background"><span class="background-preview"></span><span>Background manual</span>';
+    label.querySelector(".background-preview").style.backgroundImage = `url("${assets.background.dataUrl}")`;
+    group.append(label);
+  }
+
+  if (assets.frame?.dataUrl) {
+    const group = document.querySelector(".frame-picker");
+    const label = document.createElement("label");
+    label.innerHTML = '<input type="radio" name="frame" value="manual:frame"><span class="frame-preview"></span><span>Bingkai manual</span>';
+    label.querySelector(".frame-preview").style.backgroundImage = `url("${assets.frame.dataUrl}")`;
+    label.querySelector(".frame-preview").style.backgroundSize = "100% 100%";
+    group.append(label);
+  }
+}
+
+restoreManualAssets();
+
 document.getElementById("importButton").addEventListener("click", () => {
   const rawText = document.getElementById("bulkImport").value;
   if (!rawText.trim()) {

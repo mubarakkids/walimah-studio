@@ -145,9 +145,9 @@ async function handleManualAsset(inputName, assetType) {
   const file = input?.files?.[0];
   if (!file) return;
 
-  const limit = assetType === "music" ? 8 * 1024 * 1024 : 6 * 1024 * 1024;
+  const limit = 20 * 1024 * 1024;
   if (file.size > limit) {
-    showToast(assetType === "music" ? "Musik maksimal 8 MB" : "Asset gambar maksimal 6 MB");
+    showToast("Asset maksimal 20 MB");
     input.value = "";
     return;
   }

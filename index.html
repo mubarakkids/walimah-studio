@@ -136,68 +136,6 @@
               <span>Classic Ivory</span>
             </button>
           </div>
-          <fieldset class="background-picker">
-            <legend>Background undangan</legend>
-            <label>
-              <input type="radio" name="background" value="assets/backgrounds/bg1.jpg" checked>
-              <span class="background-preview" style="background-image:url('assets/backgrounds/bg1.jpg')"></span>
-              <span>Navy Gold</span>
-            </label>
-            <label>
-              <input type="radio" name="background" value="assets/backgrounds/bg2.jpg">
-              <span class="background-preview" style="background-image:url('assets/backgrounds/bg2.jpg')"></span>
-              <span>Garden Mint</span>
-            </label>
-            <label>
-              <input type="radio" name="background" value="assets/backgrounds/bg3.jpg">
-              <span class="background-preview" style="background-image:url('assets/backgrounds/bg3.jpg')"></span>
-              <span>Soft Green</span>
-            </label>
-          </fieldset>
-          <fieldset class="frame-picker">
-            <legend>Bingkai undangan</legend>
-            <label>
-              <input type="radio" name="frame" value="none" checked>
-              <span class="frame-preview frame-none"><i>Tanpa bingkai</i></span>
-            </label>
-            <label>
-              <input type="radio" name="frame" value="gold">
-              <span class="frame-preview frame-gold"><i>Gold Classic</i></span>
-            </label>
-            <label>
-              <input type="radio" name="frame" value="botanical">
-              <span class="frame-preview frame-botanical"><i>Botanical</i></span>
-            </label>
-            <label>
-              <input type="radio" name="frame" value="arch">
-              <span class="frame-preview frame-arch"><i>Elegant Arch</i></span>
-            </label>
-            <label>
-              <input type="radio" name="frame" value="ornament">
-              <span class="frame-preview frame-ornament"><i>Royal Ornament</i></span>
-            </label>
-            <label>
-              <input type="radio" name="frame" value="gold-ornament">
-              <span class="frame-preview frame-gold-ornament"><i>Gold Ornament</i></span>
-            </label>
-          </fieldset>
-          <fieldset class="illustration-picker">
-            <legend>Gaya ilustrasi undangan</legend>
-            <label><input type="radio" name="illustration" value="watercolor" checked><span class="illustration-preview watercolor">Cat air</span></label>
-            <label><input type="radio" name="illustration" value="botanical"><span class="illustration-preview botanical">Botanical / Floral</span></label>
-            <label><input type="radio" name="illustration" value="lineart"><span class="illustration-preview lineart">Line Art</span></label>
-            <label><input type="radio" name="illustration" value="editorial"><span class="illustration-preview editorial">Editorial / Potret</span></label>
-            <label><input type="radio" name="illustration" value="vintage"><span class="illustration-preview vintage">Vintage / Retro</span></label>
-            <label><input type="radio" name="illustration" value="artdeco"><span class="illustration-preview artdeco">Art Deco</span></label>
-            <label><input type="radio" name="illustration" value="local"><span class="illustration-preview local">Adat / Budaya Lokal</span></label>
-          </fieldset>
-          <fieldset class="mood-picker">
-            <legend>Nuansa undangan</legend>
-            <label><input type="radio" name="mood" value="warm-natural" checked><span class="mood-preview warm-natural">Hangat &amp; Natural</span></label>
-            <label><input type="radio" name="mood" value="modern-minimal"><span class="mood-preview modern-minimal">Modern Minimalis</span></label>
-            <label><input type="radio" name="mood" value="luxury-formal"><span class="mood-preview luxury-formal">Mewah Formal</span></label>
-            <label><input type="radio" name="mood" value="fun-expressive"><span class="mood-preview fun-expressive">Lucu &amp; Ekspresif</span></label>
-          </fieldset>
           <fieldset class="typography-picker">
             <legend>Layout typography</legend>
             <label>
@@ -259,8 +197,14 @@
             <label>Background
               <input type="file" name="manualBackground" accept="image/png,image/jpeg,image/webp,image/svg+xml">
             </label>
+            <label>URL Background
+              <input type="url" name="backgroundUrl" placeholder="https://.../background.jpg">
+            </label>
             <label>Bingkai
               <input type="file" name="manualFrame" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            </label>
+            <label>URL Bingkai
+              <input type="url" name="frameUrl" placeholder="https://.../frame.png">
             </label>
             <label>Foto mempelai
               <input type="file" name="manualPhoto" accept="image/png,image/jpeg,image/webp">
@@ -271,18 +215,15 @@
             <button class="secondary-button" id="clearManualAssets" type="button">Hapus asset manual</button>
           </fieldset>
           <fieldset class="color-picker">
-            <legend>Palet warna tampilan</legend>
-            <label>Warna utama
-              <input type="color" name="primaryColor" value="#52634d">
+            <legend>Warna font</legend>
+            <label>Warna judul
+              <input type="color" name="titleTextColor" value="#52634d">
             </label>
-            <label>Warna aksen
-              <input type="color" name="accentColor" value="#b59a62">
+            <label>Warna subjudul
+              <input type="color" name="subtitleTextColor" value="#52634d">
             </label>
-            <label>Warna latar
-              <input type="color" name="surfaceColor" value="#fffdf8">
-            </label>
-            <label>Warna teks
-              <input type="color" name="textColor" value="#52634d">
+            <label>Warna isi
+              <input type="color" name="bodyTextColor" value="#52634d">
             </label>
             <button class="secondary-button" id="resetColors" type="button">Reset warna</button>
           </fieldset>
@@ -325,7 +266,6 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="asset-presets.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -59,19 +59,6 @@
       background-repeat:no-repeat;
       background-attachment:local;
     }
-    main.frame-gold { box-shadow:inset 0 0 0 10px #d2b66f,inset 0 0 0 14px #fff8e8,inset 0 0 0 17px #d2b66f; }
-    main.frame-botanical { box-shadow:inset 12px 12px 0 rgba(130,151,120,.28),inset -12px -12px 0 rgba(130,151,120,.28); }
-    main.frame-botanical::before { content:""; position:absolute; inset:18px; z-index:2; pointer-events:none; border:2px solid rgba(130,151,120,.65); border-radius:70px 70px 18px 18px; }
-    main.frame-arch { border-radius:90px 90px 0 0; box-shadow:inset 0 0 0 9px #fffdf8,inset 0 0 0 11px #b79c65; }
-    main.frame-ornament { box-shadow:inset 0 0 0 8px #fdf9ef,inset 0 0 0 11px #6b5d85,inset 0 0 0 16px #fdf9ef,inset 0 0 0 18px #b9a9ce; }
-    main.frame-gold-ornament::before {
-      content:"";
-      position:absolute;
-      inset:0;
-      z-index:12;
-      pointer-events:none;
-      background:url("assets/frames/gold-ornament.svg") center/100% 100% no-repeat;
-    }
     main.frame-generated::before {
       content:"";
       position:absolute;
@@ -80,26 +67,6 @@
       pointer-events:none;
       background:var(--generated-frame) center/100% 100% no-repeat;
     }
-    main.style-watercolor { --accent:#788e73; --gold:#b9a46f; }
-    main.style-botanical { --accent:#60785e; --gold:#91a67d; }
-    main.style-botanical::after { content:"❧"; position:absolute; right:18px; top:18px; z-index:5; color:rgba(96,120,94,.48); font-size:38px; }
-    main.style-lineart { --accent:#68766d; --gold:#a8b0a4; }
-    main.style-lineart .card { border-radius:0; border-width:1px; }
-    main.style-editorial { --accent:#6f665d; --gold:#a99b87; }
-    main.style-editorial .photo,.main.style-editorial .monogram { border-radius:70% 70% 12px 12px; }
-    main.style-vintage { --accent:#826d4d; --gold:#9d8355; filter:sepia(.08); }
-    main.style-vintage .card { border-style:double; border-width:4px; }
-    main.style-artdeco { --accent:#18304a; --gold:#d2b66f; }
-    main.style-artdeco .card { border:2px solid var(--gold); border-radius:0; }
-    main.style-local { --accent:#7e3f32; --gold:#d8ad70; }
-    main.mood-warm-natural { --accent:#748267; --gold:#b69a62; }
-    main.mood-modern-minimal { --accent:#30352f; --gold:#aeb3aa; }
-    main.mood-modern-minimal .card { border-radius:4px; box-shadow:none; }
-    main.mood-luxury-formal { --accent:#17233a; --gold:#d8bd75; }
-    main.mood-luxury-formal .card { border-radius:2px; border-width:2px; box-shadow:0 12px 30px rgba(23,35,58,.12); }
-    main.mood-fun-expressive { --accent:#9b6682; --gold:#e0b96a; }
-    main.mood-fun-expressive .cover h1 { transform:rotate(-2deg); }
-    main.mood-fun-expressive .card { border-radius:28px 8px 28px 8px; transform:rotate(.4deg); }
     .animation-fade .cover,.animation-fade .content.open .card,
     .animation-fade .content.open > p { animation:fadeIn .9s ease both; }
     .animation-slide .cover h1,.animation-slide .content.open .card { animation:slideUp .8s ease both; }
@@ -114,31 +81,18 @@
     .petal { position:fixed; top:-30px; z-index:20; pointer-events:none; width:10px; height:16px; border-radius:100% 0 100% 0; background:var(--blush); opacity:.7; animation:petalFall linear infinite; }
     @keyframes petalFall { to{transform:translate(var(--drift),110vh) rotate(540deg)} }
     main.custom-palette {
-      --accent:var(--custom-primary);
-      --ink:var(--custom-text);
-      --gold:var(--custom-accent);
-      --surface:var(--custom-surface);
-      color:var(--custom-text);
-      background:
-        radial-gradient(circle at 10% 8%,color-mix(in srgb,var(--custom-primary) 12%,transparent),transparent 28%),
-        radial-gradient(circle at 90% 92%,color-mix(in srgb,var(--custom-accent) 20%,transparent),transparent 26%),
-        var(--custom-surface);
+      color:var(--body-text-color);
     }
-    main.custom-palette h1,
+    main.custom-palette h1 { color:var(--title-text-color); }
     main.custom-palette h2,
     main.custom-palette h3,
-    main.custom-palette .eyebrow,
+    main.custom-palette .eyebrow { color:var(--subtitle-text-color); }
     main.custom-palette p,
     main.custom-palette li,
-    main.custom-palette label { color:var(--custom-text); }
+    main.custom-palette label,
+    main.custom-palette .guest,
     main.custom-palette .card,
-    main.custom-palette .rsvp-card,
-    main.custom-palette .open-button,
-    main.custom-palette .action-button { border-color:var(--custom-accent); }
-    main.custom-palette .open-button,
-    main.custom-palette .action-button { background:var(--custom-primary); color:#fff; }
-    main.custom-palette .card,
-    main.custom-palette .rsvp-card { background:color-mix(in srgb,var(--custom-surface) 88%,transparent); }
+    main.custom-palette .rsvp-card { color:var(--body-text-color); }
   </style>
 </head>
 <body class="sage">
@@ -219,7 +173,6 @@
       </form>
     </section>
   </main>
-  <script src="asset-presets.js"></script>
   <script src="invitation.js"></script>
   <script>
     (function () {

@@ -48,12 +48,41 @@ text("brideName", data.bride);
 text("groomName", data.groom);
 text("brideParents", data.brideParents);
 text("groomParents", data.groomParents);
-text("akadDate", formatDate(data.akadDate) || "Tanggal belum diisi");
-text("akadTime", formatTime(data.akadTime));
+text("akadDate", data.akadDateText || formatDate(data.akadDate) || "Tanggal belum diisi");
+text("akadTime", data.akadTimeText || formatTime(data.akadTime));
 text("akadPlace", data.akadPlace);
-text("receptionDate", formatDate(data.receptionDate) || "Tanggal belum diisi");
-text("receptionTime", formatTime(data.receptionTime));
+text("receptionDate", data.receptionDateText || formatDate(data.receptionDate) || "Tanggal belum diisi");
+text("receptionTime", data.receptionTimeText || formatTime(data.receptionTime));
 text("receptionPlace", data.receptionPlace);
+
+const additionalCard = document.getElementById("additionalCard");
+if (data.additional) {
+  additionalCard.hidden = false;
+  text("additional", data.additional);
+}
+const inviteCard = document.getElementById("inviteCard");
+if (data.turutP || data.turutL) {
+  inviteCard.hidden = false;
+  if (data.turutP) {
+    document.getElementById("inviteWomanTitle").hidden = false;
+    text("turutP", data.turutP);
+  }
+  if (data.turutL) {
+    document.getElementById("inviteManTitle").hidden = false;
+    text("turutL", data.turutL);
+  }
+}
+const denahCard = document.getElementById("denahCard");
+if (data.denah) {
+  denahCard.hidden = false;
+  const list = document.getElementById("denah");
+  list.replaceChildren();
+  data.denah.split("\n").map(line => line.trim().replace(/^\d+\.\s*/, "")).filter(Boolean).forEach(line => {
+    const item = document.createElement("li");
+    item.textContent = line;
+    list.append(item);
+  });
+}
 
 const photoSlot = document.getElementById("photoSlot");
 if (data.photo) {

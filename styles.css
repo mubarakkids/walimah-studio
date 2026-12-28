@@ -293,6 +293,22 @@ input:focus, textarea:focus {
   color:#66705f;
   font-weight:600;
 }
+.manual-assets {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:0 0 16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:white;
+  padding:14px;
+}
+.manual-assets legend { padding:0 6px; color:#66705f; font-weight:600; }
+.manual-assets input {
+  padding:7px;
+  background:#fbfaf5;
+  cursor:pointer;
+}
 .frame-picker {
   display:grid;
   grid-template-columns:repeat(6,minmax(0,1fr));

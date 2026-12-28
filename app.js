@@ -65,6 +65,9 @@ function selectInvitation(id, refreshList = true) {
   const illustration = item.illustration || "watercolor";
   const illustrationInput = form.querySelector(`input[name="illustration"][value="${illustration}"]`);
   if (illustrationInput) illustrationInput.checked = true;
+  const mood = item.mood || "warm-natural";
+  const moodInput = form.querySelector(`input[name="mood"][value="${mood}"]`);
+  if (moodInput) moodInput.checked = true;
   document.querySelectorAll(".theme-card").forEach(card => card.classList.toggle("active", card.dataset.theme === currentTheme));
   document.getElementById("editorTitle").textContent = item.title || "Undangan baru";
   refreshPreview();
@@ -78,6 +81,7 @@ function collectForm() {
   data.typography = document.querySelector('input[name="typography"]:checked')?.value || "classic";
   data.frame = document.querySelector('input[name="frame"]:checked')?.value || "none";
   data.illustration = document.querySelector('input[name="illustration"]:checked')?.value || "watercolor";
+  data.mood = document.querySelector('input[name="mood"]:checked')?.value || "warm-natural";
   data.titleFont = document.querySelector('select[name="titleFont"]')?.value || "Cormorant Garamond";
   data.subtitleFont = document.querySelector('select[name="subtitleFont"]')?.value || "Poppins";
   data.bodyFont = document.querySelector('select[name="bodyFont"]')?.value || "Poppins";

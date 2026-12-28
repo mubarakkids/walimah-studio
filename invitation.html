@@ -93,6 +93,15 @@
     main.custom-palette .guest,
     main.custom-palette .card,
     main.custom-palette .rsvp-card { color:var(--body-text-color); }
+    .countdown { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; width:100%; margin:18px 0; }
+    .countdown div { border:1px solid color-mix(in srgb,var(--gold) 50%,transparent); border-radius:10px; background:rgba(255,255,255,.58); padding:10px 4px; }
+    .countdown strong { display:block; font:600 24px "Cormorant Garamond",Georgia,serif; }
+    .countdown small { font-size:9px; letter-spacing:.08em; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+    .gallery-grid img { width:100%; height:120px; object-fit:cover; border-radius:10px; }
+    .guestbook-list { display:grid; gap:8px; margin-top:12px; text-align:left; }
+    .guestbook-item { border:1px solid color-mix(in srgb,var(--gold) 40%,transparent); border-radius:10px; background:rgba(255,255,255,.58); padding:10px 12px; }
+    .guestbook-item strong { display:block; }
   </style>
 </head>
 <body class="sage">
@@ -104,6 +113,12 @@
       <p class="eyebrow" id="title">Walimatul Ursy</p>
       <h1><span id="brideShort">Wirda</span><em>&amp;</em><span id="groomShort">Irham</span></h1>
       <p class="guest">Kepada Yth.<br><strong id="guestName">Bapak/Ibu/Saudara/i</strong></p>
+      <div class="countdown" id="countdown">
+        <div><strong id="countDay">0</strong><small>HARI</small></div>
+        <div><strong id="countHour">0</strong><small>JAM</small></div>
+        <div><strong id="countMinute">0</strong><small>MENIT</small></div>
+        <div><strong id="countSecond">0</strong><small>DETIK</small></div>
+      </div>
       <button class="open-button" id="openInvitation" type="button">Buka undangan</button>
     </section>
     <section class="content" id="invitationContent">
@@ -142,6 +157,18 @@
       <div class="card" id="denahCard" hidden>
         <h2>Denah lokasi</h2>
         <ol id="denah"></ol>
+      </div>
+      <div class="card" id="galleryCard" hidden>
+        <h2>Galeri foto</h2>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+      <div class="card" id="guestbookCard">
+        <h2>Buku tamu</h2>
+        <div class="guestbook-list" id="guestbookList"></div>
+      </div>
+      <div class="card" id="envelopeCard" hidden>
+        <h2>Amplop digital</h2>
+        <p id="envelopeValue"></p>
       </div>
       <a class="action-button" id="mapsLink" href="#" target="_blank" rel="noopener" hidden>Buka lokasi</a>
       <a class="action-button" id="whatsappLink" href="#" target="_blank" rel="noopener" hidden>Konfirmasi via WhatsApp</a>

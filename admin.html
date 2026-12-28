@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin — Walimah Studio</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./landing.html">Walimah <span>Admin</span></a>
+      <nav class="side-nav">
+        <a class="active" href="./admin.html">Ringkasan platform</a>
+        <a href="./dashboard.html">Dashboard pengguna</a>
+        <a href="./">Kelola undangan</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><small>Administrator</small><h1>Ringkasan platform</h1></div></header>
+      <section class="stats-grid">
+        <article class="stat-card"><small>Pengguna</small><strong id="userCount">1</strong></article>
+        <article class="stat-card"><small>Undangan</small><strong id="adminInvitationCount">0</strong></article>
+        <article class="stat-card"><small>Pengunjung</small><strong id="adminVisitorCount">0</strong></article>
+        <article class="stat-card"><small>Penyimpanan demo</small><strong id="storageCount">0 MB</strong></article>
+      </section>
+      <section class="grid-2">
+        <article class="card">
+          <h2>Undangan pengguna</h2>
+          <table class="table"><thead><tr><th>Judul</th><th>Status</th><th>Berlaku</th></tr></thead><tbody id="adminRows"></tbody></table>
+        </article>
+        <article class="card">
+          <h2>Template platform</h2>
+          <div class="template-grid">
+            <button class="template-card"><span class="template-preview sage"></span><strong>Sage Garden</strong></button>
+            <button class="template-card"><span class="template-preview blush"></span><strong>Blush Rose</strong></button>
+            <button class="template-card"><span class="template-preview navy"></span><strong>Midnight Gold</strong></button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script>
+    let invitations=[];
+    try{invitations=JSON.parse(localStorage.getItem("walimah-invitations")||"[]")}catch{}
+    let visitors=[];
+    try{visitors=JSON.parse(localStorage.getItem("walimah-visitors")||"[]")}catch{}
+    document.getElementById("adminInvitationCount").textContent=invitations.length;
+    document.getElementById("adminVisitorCount").textContent=visitors.length;
+    document.getElementById("storageCount").textContent=(JSON.stringify(localStorage).length/1048576).toFixed(1)+" MB";
+    const rows=document.getElementById("adminRows");
+    if(!invitations.length){rows.innerHTML='<tr><td colspan="3">Belum ada undangan.</td></tr>'}
+    else invitations.forEach(item=>{
+      const tr=document.createElement("tr");
+      tr.innerHTML="<td></td><td></td><td>30 hari</td>";
+      tr.children[0].textContent=item.title||"Undangan";
+      tr.children[1].textContent=item.active===false?"Tidak aktif":"Aktif";
+      rows.append(tr);
+    });
+  </script>
+</body>
+</html>

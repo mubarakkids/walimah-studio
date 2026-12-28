@@ -42,6 +42,7 @@ const frame = data.frame || "none";
 const mainElement = document.querySelector("main");
 if (frame !== "none") mainElement.classList.add("frame-" + frame);
 mainElement.classList.add("style-" + (data.illustration || "watercolor"));
+mainElement.classList.add("mood-" + (data.mood || "warm-natural"));
 const titleFont = data.titleFont || "Cormorant Garamond";
 const subtitleFont = data.subtitleFont || "Poppins";
 const bodyFont = data.bodyFont || "Poppins";

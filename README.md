@@ -12,6 +12,7 @@ Walimah Studio is a lightweight, static wedding invitation studio.
 - Responsive design
 - RSVP form with Google Sheets storage
 - Paste-and-fill bulk invitation data importer
+- Built-in wedding nasheed background music
 
 ## Google Sheets RSVP setup
 

@@ -37,6 +37,7 @@
     .rsvp-card input,.rsvp-card select,.rsvp-card textarea { width:100%; margin-top:5px; border:1px solid color-mix(in srgb,var(--gold) 45%,transparent); border-radius:10px; background:rgba(255,255,255,.78); color:var(--ink); padding:10px 12px; font:14px Poppins,system-ui,sans-serif; }
     .rsvp-card button { width:100%; margin:8px 0 0; border:0; }
     #rsvpStatus { min-height:22px; text-align:center; font-size:12px; }
+    .music-control { position:fixed; right:14px; bottom:14px; z-index:30; width:42px; height:42px; border:1px solid var(--gold); border-radius:50%; background:rgba(255,253,248,.94); color:var(--accent); box-shadow:0 8px 20px rgba(82,99,77,.16); font-size:16px; }
     .animation-fade .cover,.animation-fade .content.open .card,
     .animation-fade .content.open > p { animation:fadeIn .9s ease both; }
     .animation-slide .cover h1,.animation-slide .content.open .card { animation:slideUp .8s ease both; }
@@ -54,6 +55,8 @@
 </head>
 <body class="sage">
   <main>
+    <audio id="weddingMusic" loop preload="metadata" src="assets/wedding-nasheed.mp3"></audio>
+    <button class="music-control" id="musicControl" type="button" aria-label="Putar atau jeda musik" title="Musik">♪</button>
     <section class="cover">
       <div id="photoSlot"></div>
       <p class="eyebrow" id="title">Walimatul Ursy</p>

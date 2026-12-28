@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1450" role="img" aria-label="Bingkai ornamen emas">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfb96d"/>
+      <stop offset="35%" stop-color="#b68737"/>
+      <stop offset="65%" stop-color="#e5c882"/>
+      <stop offset="100%" stop-color="#9b6d25"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5e1b"/>
+      <stop offset="50%" stop-color="#cfa352"/>
+      <stop offset="100%" stop-color="#a8792d"/>
+    </linearGradient>
+    <g id="quarter-scroll">
+      <path d="M500 88C360 88 250 88 175 94C115 99 88 135 84 210C78 330 78 520 78 725" fill="none" stroke="url(#goldGrad)" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M425 88C405 42 345 45 340 92C336 126 378 142 396 112M295 90C268 48 212 58 216 105C219 134 252 140 265 116" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M81 265C36 250 38 312 86 318C122 322 136 284 110 266M79 445C34 438 36 502 85 505C120 507 132 470 106 454M78 615C40 612 42 662 82 665" fill="none" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M320 88Q298 62 276 74Q298 86 320 88ZM235 92Q212 125 190 112Q212 96 235 92ZM155 102Q130 76 112 96Q134 106 155 102ZM112 148Q76 152 84 180Q106 168 112 148Z" fill="url(#goldDark)"/>
+      <path d="M80 355Q116 342 114 370Q94 370 80 355ZM79 540Q46 530 52 558Q68 554 79 540ZM78 665Q114 656 108 682Q90 678 78 665Z" fill="url(#goldGrad)"/>
+      <circle cx="372" cy="58" r="3" fill="url(#goldGrad)"/>
+      <circle cx="250" cy="64" r="2.6" fill="url(#goldDark)"/>
+      <circle cx="142" cy="128" r="2.8" fill="url(#goldGrad)"/>
+      <circle cx="52" cy="395" r="2.8" fill="url(#goldGrad)"/>
+      <circle cx="118" cy="585" r="2.5" fill="url(#goldDark)"/>
+    </g>
+    <g id="top-crest">
+      <path d="M500 26C484 56 482 88 500 116C518 88 516 56 500 26Z" fill="url(#goldGrad)"/>
+      <path d="M494 74C468 54 444 68 456 96C468 92 482 88 494 94ZM506 74C532 54 556 68 544 96C532 92 518 88 506 94Z" fill="url(#goldDark)"/>
+      <path d="M500 112C482 124 474 146 500 166C526 146 518 124 500 112Z" fill="url(#goldGrad)"/>
+    </g>
+    <g id="side-crest">
+      <path d="M46 725C72 708 96 710 114 725C96 740 72 742 46 725Z" fill="url(#goldGrad)"/>
+      <path d="M80 715C88 692 112 694 108 714ZM80 735C88 758 112 756 108 736Z" fill="url(#goldDark)"/>
+    </g>
+  </defs>
+  <use href="#quarter-scroll"/>
+  <use href="#quarter-scroll" transform="translate(1000 0) scale(-1 1)"/>
+  <use href="#quarter-scroll" transform="translate(0 1450) scale(1 -1)"/>
+  <use href="#quarter-scroll" transform="translate(1000 1450) scale(-1 -1)"/>
+  <use href="#top-crest"/>
+  <use href="#top-crest" transform="translate(0 1450) scale(1 -1)"/>
+  <use href="#side-crest"/>
+  <use href="#side-crest" transform="translate(1000 0) scale(-1 1)"/>
+</svg>

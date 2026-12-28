@@ -36,6 +36,11 @@ function formatTime(value) {
 
 const data = loadData();
 document.body.className = data.theme || "sage";
+if (data.background) {
+  const invitationMain = document.querySelector("main");
+  invitationMain.classList.add("with-background");
+  invitationMain.style.setProperty("--invitation-background", `url("${data.background}")`);
+}
 const animations = String(data.animations || "fade,slide").split(",").filter(Boolean);
 animations.forEach(animation => document.body.classList.add("animation-" + animation));
 if (animations.includes("petals")) {

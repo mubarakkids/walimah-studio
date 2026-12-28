@@ -59,6 +59,11 @@
       background-repeat:no-repeat;
       background-attachment:local;
     }
+    main.frame-gold { box-shadow:inset 0 0 0 10px #d2b66f,inset 0 0 0 14px #fff8e8,inset 0 0 0 17px #d2b66f; }
+    main.frame-botanical { box-shadow:inset 12px 12px 0 rgba(130,151,120,.28),inset -12px -12px 0 rgba(130,151,120,.28); }
+    main.frame-botanical::before { content:""; position:absolute; inset:18px; z-index:2; pointer-events:none; border:2px solid rgba(130,151,120,.65); border-radius:70px 70px 18px 18px; }
+    main.frame-arch { border-radius:90px 90px 0 0; box-shadow:inset 0 0 0 9px #fffdf8,inset 0 0 0 11px #b79c65; }
+    main.frame-ornament { box-shadow:inset 0 0 0 8px #fdf9ef,inset 0 0 0 11px #6b5d85,inset 0 0 0 16px #fdf9ef,inset 0 0 0 18px #b9a9ce; }
     .animation-fade .cover,.animation-fade .content.open .card,
     .animation-fade .content.open > p { animation:fadeIn .9s ease both; }
     .animation-slide .cover h1,.animation-slide .content.open .card { animation:slideUp .8s ease both; }

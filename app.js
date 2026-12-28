@@ -50,6 +50,9 @@ function selectInvitation(id, refreshList = true) {
     }
   });
   currentTheme = item.theme || "sage";
+  const background = item.background || "assets/backgrounds/bg1.jpg";
+  const backgroundInput = form.querySelector(`input[name="background"][value="${background}"]`);
+  if (backgroundInput) backgroundInput.checked = true;
   document.querySelectorAll(".theme-card").forEach(card => card.classList.toggle("active", card.dataset.theme === currentTheme));
   document.getElementById("editorTitle").textContent = item.title || "Undangan baru";
   refreshPreview();
@@ -59,6 +62,7 @@ function selectInvitation(id, refreshList = true) {
 function collectForm() {
   const data = Object.fromEntries(new FormData(document.getElementById("editorForm")).entries());
   data.animations = [...document.querySelectorAll('input[name="animation"]:checked')].map(input => input.value).join(",");
+  data.background = document.querySelector('input[name="background"]:checked')?.value || "assets/backgrounds/bg1.jpg";
   return { id:selectedId, ...defaults, ...data, theme:currentTheme };
 }
 

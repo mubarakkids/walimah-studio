@@ -16,10 +16,9 @@ const defaults = {
   titleFont: "Cormorant Garamond",
   subtitleFont: "Poppins",
   bodyFont: "Poppins",
-  primaryColor: "#52634d",
-  accentColor: "#b59a62",
-  surfaceColor: "#fffdf8",
-  textColor: "#52634d",
+  titleTextColor: "#52634d",
+  subtitleTextColor: "#52634d",
+  bodyTextColor: "#52634d",
   message: "Dengan memohon rahmat Allah SWT, kami mengundang Anda untuk menghadiri acara pernikahan kami.",
   music: "assets/wedding-nasheed.mp3"
 };
@@ -64,19 +63,11 @@ function selectInvitation(id, refreshList = true) {
   const typography = item.typography || "classic";
   const typographyInput = form.querySelector(`input[name="typography"][value="${typography}"]`);
   if (typographyInput) typographyInput.checked = true;
-  const frame = item.frame || "none";
-  const frameInput = form.querySelector(`input[name="frame"][value="${frame}"]`);
-  if (frameInput) frameInput.checked = true;
-  const illustration = item.illustration || "watercolor";
-  const illustrationInput = form.querySelector(`input[name="illustration"][value="${illustration}"]`);
-  if (illustrationInput) illustrationInput.checked = true;
-  const mood = item.mood || "warm-natural";
-  const moodInput = form.querySelector(`input[name="mood"][value="${mood}"]`);
-  if (moodInput) moodInput.checked = true;
-  form.elements.primaryColor.value = item.primaryColor || defaults.primaryColor;
-  form.elements.accentColor.value = item.accentColor || defaults.accentColor;
-  form.elements.surfaceColor.value = item.surfaceColor || defaults.surfaceColor;
-  form.elements.textColor.value = item.textColor || defaults.textColor;
+  if (form.elements.backgroundUrl) form.elements.backgroundUrl.value = item.backgroundUrl || "";
+  if (form.elements.frameUrl) form.elements.frameUrl.value = item.frameUrl || "";
+  if (form.elements.titleTextColor) form.elements.titleTextColor.value = item.titleTextColor || defaults.titleTextColor;
+  if (form.elements.subtitleTextColor) form.elements.subtitleTextColor.value = item.subtitleTextColor || defaults.subtitleTextColor;
+  if (form.elements.bodyTextColor) form.elements.bodyTextColor.value = item.bodyTextColor || defaults.bodyTextColor;
   document.querySelectorAll(".theme-card").forEach(card => card.classList.toggle("active", card.dataset.theme === currentTheme));
   document.getElementById("editorTitle").textContent = item.title || "Undangan baru";
   refreshPreview();
@@ -86,14 +77,14 @@ function selectInvitation(id, refreshList = true) {
 function collectForm() {
   const data = Object.fromEntries(new FormData(document.getElementById("editorForm")).entries());
   data.animations = [...document.querySelectorAll('input[name="animation"]:checked')].map(input => input.value).join(",");
-  data.background = document.querySelector('input[name="background"]:checked')?.value || "assets/backgrounds/bg1.jpg";
   data.typography = document.querySelector('input[name="typography"]:checked')?.value || "classic";
-  data.frame = document.querySelector('input[name="frame"]:checked')?.value || "none";
-  data.illustration = document.querySelector('input[name="illustration"]:checked')?.value || "watercolor";
-  data.mood = document.querySelector('input[name="mood"]:checked')?.value || "warm-natural";
   data.titleFont = document.querySelector('select[name="titleFont"]')?.value || "Cormorant Garamond";
   data.subtitleFont = document.querySelector('select[name="subtitleFont"]')?.value || "Poppins";
   data.bodyFont = document.querySelector('select[name="bodyFont"]')?.value || "Poppins";
+  let assets = {};
+  try { assets = JSON.parse(localStorage.getItem(manualAssetKey) || "{}"); } catch (_) {}
+  data.background = data.backgroundUrl?.trim() || (assets.background?.dataUrl ? "manual:background" : "");
+  data.frame = data.frameUrl?.trim() || (assets.frame?.dataUrl ? "manual:frame" : "");
   return { id:selectedId, ...defaults, ...data, theme:currentTheme };
 }
 
@@ -168,31 +159,13 @@ async function handleManualAsset(inputName, assetType) {
   localStorage.setItem(manualAssetKey, JSON.stringify(assets));
 
   if (assetType === "background") {
-    const group = document.querySelector(".background-picker");
-    let option = group.querySelector('input[value="manual:background"]');
-    if (!option) {
-      const label = document.createElement("label");
-      label.innerHTML = '<input type="radio" name="background" value="manual:background"><span class="background-preview"></span><span>Background manual</span>';
-      group.append(label);
-      option = label.querySelector("input");
-    }
-    const preview = option.closest("label").querySelector(".background-preview");
-    preview.style.backgroundImage = `url("${dataUrl}")`;
-    option.checked = true;
+    const field = document.querySelector('input[name="backgroundUrl"]');
+    if (field) field.value = "manual:background";
   }
 
   if (assetType === "frame") {
-    const group = document.querySelector(".frame-picker");
-    let option = group.querySelector('input[value="manual:frame"]');
-    if (!option) {
-      const label = document.createElement("label");
-      label.innerHTML = '<input type="radio" name="frame" value="manual:frame"><span class="frame-preview frame-gold-ornament"></span>';
-      group.append(label);
-      option = label.querySelector("input");
-    }
-    const preview = option.closest("label").querySelector(".frame-preview");
-    preview.style.backgroundImage = `url("${dataUrl}")`;
-    option.checked = true;
+    const field = document.querySelector('input[name="frameUrl"]');
+    if (field) field.value = "manual:frame";
   }
 
   if (assetType === "photo") {
@@ -351,10 +324,9 @@ document.getElementById("newInvitation").addEventListener("click", () => createI
 document.getElementById("previewButton").addEventListener("click", () => window.open("invitation.html?id=" + encodeURIComponent(selectedId), "_blank"));
 
 document.getElementById("resetColors")?.addEventListener("click", () => {
-  document.querySelector('[name="primaryColor"]').value = defaults.primaryColor;
-  document.querySelector('[name="accentColor"]').value = defaults.accentColor;
-  document.querySelector('[name="surfaceColor"]').value = defaults.surfaceColor;
-  document.querySelector('[name="textColor"]').value = defaults.textColor;
+  document.querySelector('[name="titleTextColor"]').value = defaults.titleTextColor;
+  document.querySelector('[name="subtitleTextColor"]').value = defaults.subtitleTextColor;
+  document.querySelector('[name="bodyTextColor"]').value = defaults.bodyTextColor;
   refreshPreview();
   showToast("Warna dikembalikan");
 });
@@ -366,71 +338,13 @@ document.querySelector('[name="manualMusic"]')?.addEventListener("change", () =>
 document.getElementById("clearManualAssets")?.addEventListener("click", () => {
   localStorage.removeItem(manualAssetKey);
   document.querySelectorAll('.manual-assets input[type="file"]').forEach(input => input.value = "");
-  document.querySelector('input[name="background"][value="manual:background"]')?.closest("label")?.remove();
-  document.querySelector('input[name="frame"][value="manual:frame"]')?.closest("label")?.remove();
+  const backgroundUrl = document.querySelector('[name="backgroundUrl"]');
+  const frameUrl = document.querySelector('[name="frameUrl"]');
+  if (backgroundUrl) backgroundUrl.value = "";
+  if (frameUrl) frameUrl.value = "";
   showToast("Asset manual dihapus");
 });
 
-function registerGeneratedAssets() {
-  const presets = window.WalimahAssetPresets;
-  if (!presets) return;
-
-  const backgroundPicker = document.querySelector(".background-picker");
-  presets.backgrounds.forEach(item => {
-    const label = document.createElement("label");
-    label.innerHTML = '<input type="radio" name="background" value="preset:' + item.value + '"><span class="background-preview"></span><span></span>';
-    label.querySelector(".background-preview").style.backgroundImage = 'url("' + item.url + '")';
-    label.querySelector("span:last-child").textContent = item.label;
-    backgroundPicker.append(label);
-  });
-
-  const framePicker = document.querySelector(".frame-picker");
-  presets.frames.forEach(item => {
-    const label = document.createElement("label");
-    label.innerHTML = '<input type="radio" name="frame" value="preset:' + item.value + '"><span class="frame-preview generated-frame"><i></i></span>';
-    const preview = label.querySelector(".generated-frame");
-    preview.style.backgroundImage = 'url("' + item.url + '")';
-    preview.style.backgroundPosition = "center";
-    preview.style.backgroundSize = "100% 100%";
-    preview.querySelector("i").textContent = item.label;
-    framePicker.append(label);
-  });
-
-  const illustrationPicker = document.querySelector(".illustration-picker");
-  presets.illustrations.forEach(item => {
-    if (illustrationPicker.querySelector(`input[name="illustration"][value="${item.value}"]`)) return;
-    const label = document.createElement("label");
-    label.innerHTML = '<input type="radio" name="illustration" value="' + item.value + '"><span class="illustration-preview preset-illustration-' + item.value + '"></span>';
-    label.querySelector("span").textContent = item.label;
-    illustrationPicker.append(label);
-  });
-}
-
-registerGeneratedAssets();
-
-function restoreManualAssets() {
-  let assets = {};
-  try { assets = JSON.parse(localStorage.getItem(manualAssetKey) || "{}"); } catch (_) {}
-
-  if (assets.background?.dataUrl) {
-    const group = document.querySelector(".background-picker");
-    const label = document.createElement("label");
-    label.innerHTML = '<input type="radio" name="background" value="manual:background"><span class="background-preview"></span><span>Background manual</span>';
-    label.querySelector(".background-preview").style.backgroundImage = `url("${assets.background.dataUrl}")`;
-    group.append(label);
-  }
-
-  if (assets.frame?.dataUrl) {
-    const group = document.querySelector(".frame-picker");
-    const label = document.createElement("label");
-    label.innerHTML = '<input type="radio" name="frame" value="manual:frame"><span class="frame-preview"></span><span>Bingkai manual</span>';
-    label.querySelector(".frame-preview").style.backgroundImage = `url("${assets.frame.dataUrl}")`;
-    label.querySelector(".frame-preview").style.backgroundSize = "100% 100%";
-    group.append(label);
-  }
-}
-
-restoreManualAssets();
 
 document.getElementById("importButton").addEventListener("click", () => {
   const rawText = document.getElementById("bulkImport").value;

@@ -48,17 +48,10 @@ if (frame === "manual:frame") {
       mainElement.style.setProperty("--generated-frame", `url("${assets.frame.dataUrl}")`);
     }
   } catch (_) {}
-} else if (frame.startsWith("preset:")) {
-  const preset = window.WalimahAssetPresets?.frames.find(item => "preset:" + item.value === frame);
-  if (preset) {
-    mainElement.classList.add("frame-generated");
-    mainElement.style.setProperty("--generated-frame", `url("${preset.url}")`);
-  }
-} else if (frame !== "none") {
-  mainElement.classList.add("frame-" + frame);
+} else if (frame && frame !== "none") {
+  mainElement.classList.add("frame-generated");
+  mainElement.style.setProperty("--generated-frame", `url("${frame}")`);
 }
-mainElement.classList.add("style-" + (data.illustration || "watercolor"));
-mainElement.classList.add("mood-" + (data.mood || "warm-natural"));
 const titleFont = data.titleFont || "Cormorant Garamond";
 const subtitleFont = data.subtitleFont || "Poppins";
 const bodyFont = data.bodyFont || "Poppins";
@@ -66,24 +59,16 @@ const invitationMain = document.querySelector("main");
 invitationMain.style.setProperty("--title-font", `"${titleFont}", serif`);
 invitationMain.style.setProperty("--subtitle-font", `"${subtitleFont}", sans-serif`);
 invitationMain.style.setProperty("--body-font", `"${bodyFont}", sans-serif`);
-const primaryColor = data.primaryColor || "#52634d";
-const accentColor = data.accentColor || "#b59a62";
-const surfaceColor = data.surfaceColor || "#fffdf8";
-const textColor = data.textColor || "#52634d";
 invitationMain.classList.add("custom-palette");
-invitationMain.style.setProperty("--custom-primary", primaryColor);
-invitationMain.style.setProperty("--custom-accent", accentColor);
-invitationMain.style.setProperty("--custom-surface", surfaceColor);
-invitationMain.style.setProperty("--custom-text", textColor);
+invitationMain.style.setProperty("--title-text-color", data.titleTextColor || "#52634d");
+invitationMain.style.setProperty("--subtitle-text-color", data.subtitleTextColor || "#52634d");
+invitationMain.style.setProperty("--body-text-color", data.bodyTextColor || "#52634d");
 let backgroundUrl = data.background;
 if (backgroundUrl === "manual:background") {
   try {
     const assets = JSON.parse(localStorage.getItem("walimah-manual-assets") || "{}");
     backgroundUrl = assets.background?.dataUrl || "";
   } catch (_) {}
-}
-if (backgroundUrl?.startsWith("preset:")) {
-  backgroundUrl = window.WalimahAssetPresets?.backgrounds.find(item => "preset:" + item.value === backgroundUrl)?.url || "";
 }
 if (backgroundUrl) {
   const invitationMain = document.querySelector("main");

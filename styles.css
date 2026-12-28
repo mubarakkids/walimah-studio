@@ -186,6 +186,32 @@ input:focus, textarea:focus {
 .theme-preview.sage { background: linear-gradient(135deg, #dde7d7, #faf6e9); }
 .theme-preview.blush { background: linear-gradient(135deg, #ead6d4, #fff6ef); }
 .theme-preview.ivory { background: linear-gradient(135deg, #efe9d8, #fffdf7); }
+.animation-picker {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:0 0 16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:white;
+  padding:14px;
+}
+.animation-picker legend {
+  padding:0 6px;
+  color:#66705f;
+  font-weight:600;
+}
+.animation-picker label {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-height:38px;
+  border:1px solid #e2e4d8;
+  border-radius:10px;
+  padding:8px 10px;
+  background:#fbfaf5;
+}
+.animation-picker input { width:auto; margin:0; accent-color:var(--sage); }
 
 .preview-heading {
   display: flex;

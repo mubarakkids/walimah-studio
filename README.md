@@ -20,6 +20,7 @@ Walimah Studio is a lightweight, static wedding invitation studio.
 - Six frame choices: none, gold classic, botanical, elegant arch, royal ornament, and gold ornament SVG
 - Popular illustration styles: watercolor, botanical/floral, line art, editorial portrait, vintage/retro, art deco, and local culture
 - Four invitation moods: warm-natural, modern-minimal, luxury-formal, and fun-expressive
+- Code-generated HTML/CSS/SVG asset presets for backgrounds, frames, and illustrations
 
 ## Google Sheets RSVP setup
 

@@ -264,6 +264,43 @@ document.getElementById("editorForm").addEventListener("input", () => {
 document.getElementById("saveButton").addEventListener("click", () => saveInvitation());
 document.getElementById("newInvitation").addEventListener("click", () => createInvitation());
 document.getElementById("previewButton").addEventListener("click", () => window.open("invitation.html?id=" + encodeURIComponent(selectedId), "_blank"));
+
+function registerGeneratedAssets() {
+  const presets = window.WalimahAssetPresets;
+  if (!presets) return;
+
+  const backgroundPicker = document.querySelector(".background-picker");
+  presets.backgrounds.forEach(item => {
+    const label = document.createElement("label");
+    label.innerHTML = '<input type="radio" name="background" value="preset:' + item.value + '"><span class="background-preview"></span><span></span>';
+    label.querySelector(".background-preview").style.backgroundImage = 'url("' + item.url + '")';
+    label.querySelector("span:last-child").textContent = item.label;
+    backgroundPicker.append(label);
+  });
+
+  const framePicker = document.querySelector(".frame-picker");
+  presets.frames.forEach(item => {
+    const label = document.createElement("label");
+    label.innerHTML = '<input type="radio" name="frame" value="preset:' + item.value + '"><span class="frame-preview generated-frame"><i></i></span>';
+    const preview = label.querySelector(".generated-frame");
+    preview.style.backgroundImage = 'url("' + item.url + '")';
+    preview.style.backgroundPosition = "center";
+    preview.style.backgroundSize = "100% 100%";
+    preview.querySelector("i").textContent = item.label;
+    framePicker.append(label);
+  });
+
+  const illustrationPicker = document.querySelector(".illustration-picker");
+  presets.illustrations.forEach(item => {
+    if (illustrationPicker.querySelector(`input[name="illustration"][value="${item.value}"]`)) return;
+    const label = document.createElement("label");
+    label.innerHTML = '<input type="radio" name="illustration" value="' + item.value + '"><span class="illustration-preview preset-illustration-' + item.value + '"></span>';
+    label.querySelector("span").textContent = item.label;
+    illustrationPicker.append(label);
+  });
+}
+
+registerGeneratedAssets();
 document.getElementById("importButton").addEventListener("click", () => {
   const rawText = document.getElementById("bulkImport").value;
   if (!rawText.trim()) {

@@ -40,7 +40,15 @@ const typography = data.typography || "classic";
 document.body.classList.add("layout-" + typography);
 const frame = data.frame || "none";
 const mainElement = document.querySelector("main");
-if (frame !== "none") mainElement.classList.add("frame-" + frame);
+if (frame.startsWith("preset:")) {
+  const preset = window.WalimahAssetPresets?.frames.find(item => "preset:" + item.value === frame);
+  if (preset) {
+    mainElement.classList.add("frame-generated");
+    mainElement.style.setProperty("--generated-frame", `url("${preset.url}")`);
+  }
+} else if (frame !== "none") {
+  mainElement.classList.add("frame-" + frame);
+}
 mainElement.classList.add("style-" + (data.illustration || "watercolor"));
 mainElement.classList.add("mood-" + (data.mood || "warm-natural"));
 const titleFont = data.titleFont || "Cormorant Garamond";
@@ -50,10 +58,14 @@ const invitationMain = document.querySelector("main");
 invitationMain.style.setProperty("--title-font", `"${titleFont}", serif`);
 invitationMain.style.setProperty("--subtitle-font", `"${subtitleFont}", sans-serif`);
 invitationMain.style.setProperty("--body-font", `"${bodyFont}", sans-serif`);
-if (data.background) {
+let backgroundUrl = data.background;
+if (backgroundUrl?.startsWith("preset:")) {
+  backgroundUrl = window.WalimahAssetPresets?.backgrounds.find(item => "preset:" + item.value === backgroundUrl)?.url || "";
+}
+if (backgroundUrl) {
   const invitationMain = document.querySelector("main");
   invitationMain.classList.add("with-background");
-  invitationMain.style.setProperty("--invitation-background", `url("${data.background}")`);
+  invitationMain.style.setProperty("--invitation-background", `url("${backgroundUrl}")`);
 }
 const animations = String(data.animations || "fade,slide").split(",").filter(Boolean);
 animations.forEach(animation => document.body.classList.add("animation-" + animation));

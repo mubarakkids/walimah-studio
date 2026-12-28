@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Undangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --sage:#64745d; --cream:#fffdf8; --ink:#52634d; --gold:#b59a62; --blush:#d6aaa8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef0e8; color:var(--ink); font:14px/1.75 Poppins,system-ui,sans-serif; }
+    body.sage { --accent:#64745d; --surface:#f7f4eb; --ink:#52634d; }
+    body.blush { --accent:#9b696a; --surface:#fbefec; --ink:#704f52; }
+    body.ivory { --accent:#806f48; --surface:#faf7ef; --ink:#685d44; }
+    main { width:min(100%,460px); min-height:100vh; margin:auto; overflow:hidden; background:
+      radial-gradient(circle at 10% 8%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 28%),
+      radial-gradient(circle at 90% 92%,color-mix(in srgb,var(--blush) 20%,transparent),transparent 26%),var(--surface); }
+    .cover { min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:48px 28px; text-align:center; }
+    .photo { width:210px; height:260px; object-fit:cover; margin-bottom:22px; padding:6px; border:1px solid var(--gold); border-radius:110px 110px 18px 18px; background:white; }
+    .monogram { width:112px; height:112px; display:grid; place-items:center; margin-bottom:20px; border:1px solid var(--gold); border-radius:50%; font:600 38px "Cormorant Garamond",serif; }
+    .eyebrow { color:var(--gold); font-size:11px; letter-spacing:.18em; text-transform:uppercase; }
+    h1,h2,h3 { margin:8px 0; color:var(--ink); font-family:"Cormorant Garamond",Georgia,serif; line-height:1.05; }
+    h1 { font-size:64px; }
+    h1 em { display:block; font-size:.58em; }
+    .guest { margin:18px 0; }
+    .open-button, .action-button { display:inline-block; border:1px solid var(--accent); border-radius:999px; background:var(--accent); color:white; padding:13px 22px; text-decoration:none; font-weight:600; }
+    .open-button { margin-top:10px; }
+    .content { display:none; padding:44px 24px 56px; text-align:center; background:var(--surface); }
+    .content.open { display:block; }
+    .card { margin:18px 0; padding:22px 16px; border:1px solid color-mix(in srgb,var(--gold) 50%,transparent); border-radius:18px 18px 44px 44px; background:rgba(255,255,255,.5); }
+    .card p { margin:5px 0; white-space:pre-line; }
+    .ornament { color:var(--gold); letter-spacing:.35em; }
+  </style>
+</head>
+<body class="sage">
+  <main>
+    <section class="cover">
+      <div id="photoSlot"></div>
+      <p class="eyebrow" id="title">Walimatul Ursy</p>
+      <h1><span id="brideShort">Wirda</span><em>&amp;</em><span id="groomShort">Irham</span></h1>
+      <p class="guest">Kepada Yth.<br><strong id="guestName">Bapak/Ibu/Saudara/i</strong></p>
+      <button class="open-button" id="openInvitation" type="button">Buka undangan</button>
+    </section>
+    <section class="content" id="invitationContent">
+      <p class="ornament">✦ ✦ ✦</p>
+      <p id="message">Dengan memohon rahmat Allah SWT, kami mengundang Anda untuk menghadiri acara pernikahan kami.</p>
+      <div class="card">
+        <h2>Mempelai</h2>
+        <h3 id="brideName">Wirda Rahmadani</h3>
+        <p id="brideParents"></p>
+        <p>&amp;</p>
+        <h3 id="groomName">Muhammad Irham</h3>
+        <p id="groomParents"></p>
+      </div>
+      <div class="card">
+        <h2>Akad nikah</h2>
+        <p id="akadDate">Tanggal belum diisi</p>
+        <p id="akadTime"></p>
+        <p id="akadPlace"></p>
+      </div>
+      <div class="card">
+        <h2>Resepsi</h2>
+        <p id="receptionDate">Tanggal belum diisi</p>
+        <p id="receptionTime"></p>
+        <p id="receptionPlace"></p>
+      </div>
+      <a class="action-button" id="mapsLink" href="#" target="_blank" rel="noopener" hidden>Buka lokasi</a>
+      <a class="action-button" id="whatsappLink" href="#" target="_blank" rel="noopener" hidden>Konfirmasi via WhatsApp</a>
+    </section>
+  </main>
+  <script src="invitation.js"></script>
+</body>
+</html>

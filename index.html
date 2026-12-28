@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f4ec">
+  <title>Walimah Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Walimah Studio">
+      <span class="brand-mark">W</span>
+      <span>Walimah Studio</span>
+    </a>
+    <button class="icon-button" id="newInvitation" type="button" title="Undangan baru">+</button>
+  </header>
+
+  <main class="studio-layout">
+    <aside class="sidebar">
+      <p class="eyebrow">Daftar undangan</p>
+      <div id="invitationList" class="invitation-list"></div>
+    </aside>
+
+    <section class="editor" aria-label="Editor undangan">
+      <div class="editor-heading">
+        <div>
+          <p class="eyebrow">Editor undangan</p>
+          <h1 id="editorTitle">Undangan baru</h1>
+        </div>
+        <div class="heading-actions">
+          <button class="secondary-button" id="previewButton" type="button">Pratinjau</button>
+          <button class="primary-button" id="saveButton" type="button">Simpan</button>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Bagian editor">
+        <button class="tab active" data-tab="mempelai" type="button">Mempelai</button>
+        <button class="tab" data-tab="acara" type="button">Acara</button>
+        <button class="tab" data-tab="desain" type="button">Desain</button>
+      </nav>
+
+      <form id="editorForm" class="editor-form">
+        <section class="tab-panel active" data-panel="mempelai">
+          <div class="field-grid">
+            <label>Nama mempelai pria
+              <input name="groom" required placeholder="Muhammad Irham">
+            </label>
+            <label>Nama mempelai wanita
+              <input name="bride" required placeholder="Wirda Rahmadani">
+            </label>
+            <label>Nama panggilan pria
+              <input name="groomShort" placeholder="Irham">
+            </label>
+            <label>Nama panggilan wanita
+              <input name="brideShort" placeholder="Wirda">
+            </label>
+            <label class="wide">Orang tua / keluarga pria
+              <textarea name="groomParents" rows="3" placeholder="Putra dari ..."></textarea>
+            </label>
+            <label class="wide">Orang tua / keluarga wanita
+              <textarea name="brideParents" rows="3" placeholder="Putri dari ..."></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="acara">
+          <div class="field-grid">
+            <label>Tanggal akad
+              <input name="akadDate" type="date">
+            </label>
+            <label>Waktu akad
+              <input name="akadTime" type="time">
+            </label>
+            <label class="wide">Alamat akad
+              <textarea name="akadPlace" rows="3"></textarea>
+            </label>
+            <label>Tanggal resepsi
+              <input name="receptionDate" type="date">
+            </label>
+            <label>Waktu resepsi
+              <input name="receptionTime" type="time">
+            </label>
+            <label class="wide">Alamat resepsi
+              <textarea name="receptionPlace" rows="3"></textarea>
+            </label>
+            <label>Link Google Maps
+              <input name="maps" type="url" placeholder="https://maps.google.com/...">
+            </label>
+            <label>WhatsApp
+              <input name="whatsapp" inputmode="tel" placeholder="628123456789">
+            </label>
+            <label class="wide">Pesan undangan
+              <textarea name="message" rows="4" placeholder="Dengan memohon rahmat Allah SWT, kami mengundang Anda..."></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="desain">
+          <div class="theme-grid" id="themeGrid">
+            <button class="theme-card active" data-theme="sage" type="button">
+              <span class="theme-preview sage"></span>
+              <span>Sage Garden</span>
+            </button>
+            <button class="theme-card" data-theme="blush" type="button">
+              <span class="theme-preview blush"></span>
+              <span>Blush Rose</span>
+            </button>
+            <button class="theme-card" data-theme="ivory" type="button">
+              <span class="theme-preview ivory"></span>
+              <span>Classic Ivory</span>
+            </button>
+          </div>
+          <div class="field-grid">
+            <label>Nama tamu
+              <input name="guestName" placeholder="Bapak/Ibu/Saudara/i">
+            </label>
+            <label>Judul undangan
+              <input name="title" placeholder="Walimatul Ursy">
+            </label>
+            <label class="wide">URL foto mempelai
+              <input name="photo" type="url" placeholder="https://.../foto.jpg">
+            </label>
+          </div>
+        </section>
+      </form>
+    </section>
+
+    <aside class="preview-panel">
+      <div class="preview-heading">
+        <span class="status-dot"></span>
+        <span>Pratinjau langsung</span>
+      </div>
+      <div class="phone-frame">
+        <iframe id="previewFrame" title="Pratinjau undangan" src="invitation.html"></iframe>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

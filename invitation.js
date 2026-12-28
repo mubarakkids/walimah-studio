@@ -87,6 +87,15 @@ const rsvpForm = document.getElementById("rsvpForm");
 const rsvpStatus = document.getElementById("rsvpStatus");
 const rsvpName = rsvpForm.elements.name;
 if (guestFromUrl) rsvpName.value = guestFromUrl;
+
+if (guestFromUrl) {
+  setTimeout(() => {
+    const guestElement = document.getElementById("guestName");
+    const nameField = document.querySelector('#rsvpForm input[name="name"]');
+    if (guestElement) guestElement.textContent = guestFromUrl;
+    if (nameField) nameField.value = guestFromUrl;
+  }, 0);
+}
 rsvpForm.addEventListener("submit", async event => {
   event.preventDefault();
   const submitButton = rsvpForm.querySelector('button[type="submit"]');

@@ -309,6 +309,36 @@ input:focus, textarea:focus {
   background:#fbfaf5;
   cursor:pointer;
 }
+.color-picker {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin:0 0 16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:white;
+  padding:14px;
+}
+.color-picker legend { padding:0 6px; color:#66705f; font-weight:600; }
+.color-picker label {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  border:1px solid #e2e4d8;
+  border-radius:10px;
+  background:#fbfaf5;
+  padding:10px;
+}
+.color-picker input[type=color] {
+  width:100%;
+  height:42px;
+  margin:0;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  padding:3px;
+  cursor:pointer;
+}
 .frame-picker {
   display:grid;
   grid-template-columns:repeat(6,minmax(0,1fr));

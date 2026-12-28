@@ -66,6 +66,15 @@ const invitationMain = document.querySelector("main");
 invitationMain.style.setProperty("--title-font", `"${titleFont}", serif`);
 invitationMain.style.setProperty("--subtitle-font", `"${subtitleFont}", sans-serif`);
 invitationMain.style.setProperty("--body-font", `"${bodyFont}", sans-serif`);
+const primaryColor = data.primaryColor || "#52634d";
+const accentColor = data.accentColor || "#b59a62";
+const surfaceColor = data.surfaceColor || "#fffdf8";
+const textColor = data.textColor || "#52634d";
+invitationMain.classList.add("custom-palette");
+invitationMain.style.setProperty("--custom-primary", primaryColor);
+invitationMain.style.setProperty("--custom-accent", accentColor);
+invitationMain.style.setProperty("--custom-surface", surfaceColor);
+invitationMain.style.setProperty("--custom-text", textColor);
 let backgroundUrl = data.background;
 if (backgroundUrl === "manual:background") {
   try {

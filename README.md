@@ -22,6 +22,7 @@ Walimah Studio is a lightweight, static wedding invitation studio.
 - Four invitation moods: warm-natural, modern-minimal, luxury-formal, and fun-expressive
 - Code-generated HTML/CSS/SVG asset presets for backgrounds, frames, and illustrations
 - Manual desktop uploads for backgrounds, frames, couple photos, and music
+- Custom color palette applied across every selected preset
 
 ## Google Sheets RSVP setup
 

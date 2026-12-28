@@ -16,6 +16,10 @@ const defaults = {
   titleFont: "Cormorant Garamond",
   subtitleFont: "Poppins",
   bodyFont: "Poppins",
+  primaryColor: "#52634d",
+  accentColor: "#b59a62",
+  surfaceColor: "#fffdf8",
+  textColor: "#52634d",
   message: "Dengan memohon rahmat Allah SWT, kami mengundang Anda untuk menghadiri acara pernikahan kami.",
   music: "assets/wedding-nasheed.mp3"
 };
@@ -69,6 +73,10 @@ function selectInvitation(id, refreshList = true) {
   const mood = item.mood || "warm-natural";
   const moodInput = form.querySelector(`input[name="mood"][value="${mood}"]`);
   if (moodInput) moodInput.checked = true;
+  form.elements.primaryColor.value = item.primaryColor || defaults.primaryColor;
+  form.elements.accentColor.value = item.accentColor || defaults.accentColor;
+  form.elements.surfaceColor.value = item.surfaceColor || defaults.surfaceColor;
+  form.elements.textColor.value = item.textColor || defaults.textColor;
   document.querySelectorAll(".theme-card").forEach(card => card.classList.toggle("active", card.dataset.theme === currentTheme));
   document.getElementById("editorTitle").textContent = item.title || "Undangan baru";
   refreshPreview();
@@ -341,6 +349,15 @@ document.getElementById("editorForm").addEventListener("input", () => {
 document.getElementById("saveButton").addEventListener("click", () => saveInvitation());
 document.getElementById("newInvitation").addEventListener("click", () => createInvitation());
 document.getElementById("previewButton").addEventListener("click", () => window.open("invitation.html?id=" + encodeURIComponent(selectedId), "_blank"));
+
+document.getElementById("resetColors")?.addEventListener("click", () => {
+  document.querySelector('[name="primaryColor"]').value = defaults.primaryColor;
+  document.querySelector('[name="accentColor"]').value = defaults.accentColor;
+  document.querySelector('[name="surfaceColor"]').value = defaults.surfaceColor;
+  document.querySelector('[name="textColor"]').value = defaults.textColor;
+  refreshPreview();
+  showToast("Warna dikembalikan");
+});
 
 document.querySelector('[name="manualBackground"]')?.addEventListener("change", () => handleManualAsset("manualBackground", "background"));
 document.querySelector('[name="manualFrame"]')?.addEventListener("change", () => handleManualAsset("manualFrame", "frame"));

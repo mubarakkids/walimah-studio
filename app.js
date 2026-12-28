@@ -12,6 +12,9 @@ const defaults = {
   brideShort: "Wirda",
   guestName: "Bapak/Ibu/Saudara/i",
   theme: "sage",
+  titleFont: "Cormorant Garamond",
+  subtitleFont: "Poppins",
+  bodyFont: "Poppins",
   message: "Dengan memohon rahmat Allah SWT, kami mengundang Anda untuk menghadiri acara pernikahan kami.",
   music: "assets/wedding-nasheed.mp3"
 };
@@ -67,6 +70,9 @@ function collectForm() {
   data.animations = [...document.querySelectorAll('input[name="animation"]:checked')].map(input => input.value).join(",");
   data.background = document.querySelector('input[name="background"]:checked')?.value || "assets/backgrounds/bg1.jpg";
   data.typography = document.querySelector('input[name="typography"]:checked')?.value || "classic";
+  data.titleFont = document.querySelector('select[name="titleFont"]')?.value || "Cormorant Garamond";
+  data.subtitleFont = document.querySelector('select[name="subtitleFont"]')?.value || "Poppins";
+  data.bodyFont = document.querySelector('select[name="bodyFont"]')?.value || "Poppins";
   return { id:selectedId, ...defaults, ...data, theme:currentTheme };
 }
 

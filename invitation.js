@@ -38,6 +38,13 @@ const data = loadData();
 document.body.className = data.theme || "sage";
 const typography = data.typography || "classic";
 document.body.classList.add("layout-" + typography);
+const titleFont = data.titleFont || "Cormorant Garamond";
+const subtitleFont = data.subtitleFont || "Poppins";
+const bodyFont = data.bodyFont || "Poppins";
+const invitationMain = document.querySelector("main");
+invitationMain.style.setProperty("--title-font", `"${titleFont}", serif`);
+invitationMain.style.setProperty("--subtitle-font", `"${subtitleFont}", sans-serif`);
+invitationMain.style.setProperty("--body-font", `"${bodyFont}", sans-serif`);
 if (data.background) {
   const invitationMain = document.querySelector("main");
   invitationMain.classList.add("with-background");

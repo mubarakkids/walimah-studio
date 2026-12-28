@@ -113,6 +113,32 @@
     @keyframes pulse { 50%{transform:scale(1.05)} }
     .petal { position:fixed; top:-30px; z-index:20; pointer-events:none; width:10px; height:16px; border-radius:100% 0 100% 0; background:var(--blush); opacity:.7; animation:petalFall linear infinite; }
     @keyframes petalFall { to{transform:translate(var(--drift),110vh) rotate(540deg)} }
+    main.custom-palette {
+      --accent:var(--custom-primary);
+      --ink:var(--custom-text);
+      --gold:var(--custom-accent);
+      --surface:var(--custom-surface);
+      color:var(--custom-text);
+      background:
+        radial-gradient(circle at 10% 8%,color-mix(in srgb,var(--custom-primary) 12%,transparent),transparent 28%),
+        radial-gradient(circle at 90% 92%,color-mix(in srgb,var(--custom-accent) 20%,transparent),transparent 26%),
+        var(--custom-surface);
+    }
+    main.custom-palette h1,
+    main.custom-palette h2,
+    main.custom-palette h3,
+    main.custom-palette .eyebrow,
+    main.custom-palette p,
+    main.custom-palette li,
+    main.custom-palette label { color:var(--custom-text); }
+    main.custom-palette .card,
+    main.custom-palette .rsvp-card,
+    main.custom-palette .open-button,
+    main.custom-palette .action-button { border-color:var(--custom-accent); }
+    main.custom-palette .open-button,
+    main.custom-palette .action-button { background:var(--custom-primary); color:#fff; }
+    main.custom-palette .card,
+    main.custom-palette .rsvp-card { background:color-mix(in srgb,var(--custom-surface) 88%,transparent); }
   </style>
 </head>
 <body class="sage">

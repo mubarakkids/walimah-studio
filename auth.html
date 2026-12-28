@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Masuk — Walimah Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{min-height:100vh;display:grid;place-items:center;background:#f5f6f1}
+    .auth-card{width:min(420px,calc(100% - 32px));border:1px solid #dde2dc;border-radius:20px;background:#fff;padding:34px;box-shadow:0 20px 50px rgba(58,72,64,.08)}
+    .auth-card .brand{justify-content:center;margin-bottom:28px}
+    .auth-card .eyebrow{color:#607a70;text-align:center}
+    .auth-card h1{margin:8px 0;font:600 38px "Cormorant Garamond",Georgia,serif;text-align:center}
+    .auth-card p{text-align:center;color:#667069;font-size:13px}
+    .auth-card label{display:block;margin:14px 0;font-size:12px;font-weight:600}
+    .auth-card input{width:100%;margin-top:6px;border:1px solid #d8ddda;border-radius:10px;padding:12px}
+    .auth-card button{width:100%;margin-top:12px;border:0;border-radius:999px;background:#607a70;color:#fff;padding:13px;font-weight:600}
+  </style>
+</head>
+<body>
+  <main class="auth-card">
+    <a class="brand" href="./"><span>Walimah Studio</span></a>
+    <p class="eyebrow">SELAMAT DATANG KEMBALI</p>
+    <h1>Masuk ke akunmu</h1>
+    <p>Kelola undangan dan daftar tamu dari satu tempat.</p>
+    <form onsubmit="event.preventDefault();location.href='./'">
+      <label>Email<input type="email" required placeholder="nama@email.com"></label>
+      <label>Kata sandi<input type="password" required placeholder="••••••••"></label>
+      <button type="submit">Masuk</button>
+    </form>
+  </main>
+</body>
+</html>

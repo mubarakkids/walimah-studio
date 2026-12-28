@@ -102,5 +102,17 @@
     </section>
   </main>
   <script src="invitation.js"></script>
+  <script>
+    (function () {
+      const guestName = new URLSearchParams(location.search).get("to");
+      if (!guestName) return;
+      const decodedName = guestName.trim();
+      if (!decodedName) return;
+      const greeting = document.getElementById("guestName");
+      const rsvpName = document.querySelector('#rsvpForm input[name="name"]');
+      if (greeting) greeting.textContent = decodedName;
+      if (rsvpName) rsvpName.value = decodedName;
+    })();
+  </script>
 </body>
 </html>

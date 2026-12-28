@@ -45,6 +45,12 @@
 
       <form id="editorForm" class="editor-form">
         <section class="tab-panel active" data-panel="mempelai">
+          <div class="import-box wide">
+            <label for="bulkImport">Tempel seluruh data undangan
+              <textarea id="bulkImport" rows="12" placeholder="Tempel teks formulir undangan di sini, lalu tekan Isi Otomatis."></textarea>
+            </label>
+            <button class="secondary-button" id="importButton" type="button">Isi Otomatis</button>
+          </div>
           <div class="field-grid">
             <label>Nama mempelai pria
               <input name="groom" required placeholder="Muhammad Irham">
@@ -96,6 +102,22 @@
             <label class="wide">Pesan undangan
               <textarea name="message" rows="4" placeholder="Dengan memohon rahmat Allah SWT, kami mengundang Anda..."></textarea>
             </label>
+            <label class="wide">Turut mengundang - pihak perempuan
+              <textarea name="turutP" rows="8"></textarea>
+            </label>
+            <label class="wide">Turut mengundang - pihak laki-laki
+              <textarea name="turutL" rows="6"></textarea>
+            </label>
+            <label class="wide">Denah lokasi
+              <textarea name="denah" rows="8"></textarea>
+            </label>
+            <label class="wide">Keterangan tambahan
+              <textarea name="additional" rows="3"></textarea>
+            </label>
+            <input name="akadDateText" type="hidden">
+            <input name="receptionDateText" type="hidden">
+            <input name="akadTimeText" type="hidden">
+            <input name="receptionTimeText" type="hidden">
           </div>
         </section>
 

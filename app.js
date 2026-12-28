@@ -95,6 +95,118 @@ function showToast(message) {
   showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
 }
 
+function normalizeImportText(text) {
+  return String(text || "")
+    .replace(/\r/g, "")
+    .replace(/^[\u200b\s]*[🔴•●]+\s*/gm, "")
+    .replace(/^[\s]*[-•]\s*/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function inlineValue(text, labels) {
+  const pattern = Array.isArray(labels) ? labels.join("|") : labels;
+  const labelRe = new RegExp(pattern, "i");
+  const line = text.split("\n").find(value => labelRe.test(value) && value.includes(":"));
+  if (!line) return "";
+  const labelMatch = line.match(labelRe);
+  if (!labelMatch) return "";
+  const valueStart = line.indexOf(":", labelMatch.index + labelMatch[0].length);
+  return valueStart >= 0 ? line.slice(valueStart + 1).trim() : "";
+}
+
+function continuationValue(text, label) {
+  const lines = text.split("\n");
+  const index = lines.findIndex(line => new RegExp(label, "i").test(line) && line.includes(":"));
+  if (index < 0) return "";
+  const first = lines[index].split(/:\s*/).slice(1).join(":").trim();
+  const stopPattern = /^(?:res(?:epsi)?|akad nikah|turut mengundang|pihak perempuan|pihak laki|keterangan tambahan|link lokasi|denah lokasi|tanggal|jam|alamat)\b/i;
+  const values = [first];
+  for (let i = index + 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) break;
+    if (stopPattern.test(line)) break;
+    values.push(line);
+  }
+  return values.filter(Boolean).join("\n");
+}
+
+function sectionValue(text, startLabel, endLabels) {
+  const lines = text.split("\n");
+  const start = lines.findIndex(line => new RegExp(startLabel, "i").test(line));
+  if (start < 0) return "";
+  const values = [];
+  for (let i = start + 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    if (endLabels.some(end => new RegExp(end, "i").test(line))) break;
+    if (/^(?:Calon Mempelai|Akad Nikah|Resepsi|Turut Mengundang|Keterangan Tambahan|Link Lokasi|Denah Lokasi)/i.test(line)) break;
+    values.push(line);
+  }
+  return values.join("\n").trim();
+}
+
+function indoDateToIso(value) {
+  const months = {
+    januari:"01", februari:"02", maret:"03", april:"04", mei:"05", juni:"06",
+    juli:"07", agustus:"08", september:"09", oktober:"10", november:"11", desember:"12"
+  };
+  const match = value.match(/(\d{1,2})\s+[A-Za-z]+\s+(\d{4})/);
+  if (!match) return "";
+  const parts = value.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+  if (!parts) return "";
+  const month = months[parts[2].toLowerCase()];
+  return month ? parts[3] + "-" + month + "-" + parts[1].padStart(2, "0") : "";
+}
+
+function parseInvitationText(rawText) {
+  const text = normalizeImportText(rawText);
+  const akadDateText = inlineValue(text, "Tanggal(?:\\s*&\\s*Hari)?\\s+Akad");
+  const receptionDateText = inlineValue(text, "Tanggal(?:\\s*&\\s*Hari)?\\s+Resepsi");
+  const akadTimeText = inlineValue(text, "Jam(?:\\s+Nikah)?\\s+Akad");
+  const receptionTimeText = inlineValue(text, "Jam(?:\\s+Nikah)?\\s+Resepsi");
+
+  const result = {
+    groom: inlineValue(text, "Nama\\s+Lengkap\\s+Pria"),
+    groomShort: inlineValue(text, "Nama\\s+Panggilan\\s+Pria"),
+    groomParents: inlineValue(text, "Putra\\s+Keberapa(?:\\s*&\\s*Nama\\s+Ortu|.*Ortu.*)"),
+    bride: inlineValue(text, "Nama\\s+Lengkap\\s+Wanita"),
+    brideShort: inlineValue(text, "Nama\\s+Panggilan\\s+Wanita"),
+    brideParents: inlineValue(text, "Putri\\s+Keberapa(?:\\s*&\\s*Nama\\s+Ortu|.*Ortu.*)"),
+    akadDateText,
+    akadDate: indoDateToIso(akadDateText),
+    akadTimeText,
+    akadTime: "",
+    akadPlace: continuationValue(text, "Alamat\\s+Akad"),
+    receptionDateText,
+    receptionDate: indoDateToIso(receptionDateText),
+    receptionTimeText,
+    receptionTime: "",
+    receptionPlace: continuationValue(text, "Alamat\\s+Resepsi"),
+    additional: inlineValue(text, "Keterangan\\s+Tambahan"),
+    maps: inlineValue(text, "Link Lokasi"),
+    denah: sectionValue(text, "Denah Lokasi", []),
+    turutP: sectionValue(text, "Pihak Perempuan", ["Pihak laki-laki"]),
+    turutL: sectionValue(text, "Pihak laki-laki", ["Keterangan Tambahan|Link Lokasi|Denah Lokasi"])
+  };
+
+  const akadTimeMatch = akadTimeText.match(/(\d{1,2}[:.]\d{2})/);
+  const receptionTimeMatch = receptionTimeText.match(/(\d{1,2}[:.]\d{2})/);
+  if (akadTimeMatch) result.akadTime = akadTimeMatch[1].replace(".", ":");
+  if (receptionTimeMatch) result.receptionTime = receptionTimeMatch[1].replace(".", ":");
+  return result;
+}
+
+function applyImportedData(parsed) {
+  const form = document.getElementById("editorForm");
+  Object.entries(parsed).forEach(([name, value]) => {
+    if (form.elements[name] && value !== undefined && value !== null) form.elements[name].value = value;
+  });
+  saveInvitation(false);
+  showToast("Data undangan berhasil diisi");
+  document.querySelector('[data-tab="mempelai"]').click();
+}
+
 document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
   document.querySelectorAll(".tab").forEach(value => value.classList.remove("active"));
   document.querySelectorAll(".tab-panel").forEach(value => value.classList.remove("active"));
@@ -117,5 +229,13 @@ document.getElementById("editorForm").addEventListener("input", () => {
 document.getElementById("saveButton").addEventListener("click", () => saveInvitation());
 document.getElementById("newInvitation").addEventListener("click", () => createInvitation());
 document.getElementById("previewButton").addEventListener("click", () => window.open("invitation.html?id=" + encodeURIComponent(selectedId), "_blank"));
+document.getElementById("importButton").addEventListener("click", () => {
+  const rawText = document.getElementById("bulkImport").value;
+  if (!rawText.trim()) {
+    showToast("Tempel teks undangan terlebih dahulu");
+    return;
+  }
+  applyImportedData(parseInvitationText(rawText));
+});
 
 load();

@@ -2,6 +2,7 @@ const storageKey = "walimah-invitations";
 const selectedKey = "walimah-selected";
 const params = new URLSearchParams(location.search);
 const id = params.get("id");
+const guestFromUrl = params.get("to")?.trim() || "";
 const demo = {
   bride: "Wirda Rahmadani", groom: "Muhammad Irham",
   brideShort: "Wirda", groomShort: "Irham",
@@ -41,7 +42,7 @@ const text = (name, value) => { const el = document.getElementById(name); if (el
 text("title", data.title);
 text("brideShort", data.brideShort || data.bride);
 text("groomShort", data.groomShort || data.groom);
-text("guestName", data.guestName);
+text("guestName", guestFromUrl || data.guestName);
 text("message", data.message);
 text("brideName", data.bride);
 text("groomName", data.groom);
@@ -84,6 +85,8 @@ document.getElementById("openInvitation").addEventListener("click", event => {
 
 const rsvpForm = document.getElementById("rsvpForm");
 const rsvpStatus = document.getElementById("rsvpStatus");
+const rsvpName = rsvpForm.elements.name;
+if (guestFromUrl) rsvpName.value = guestFromUrl;
 rsvpForm.addEventListener("submit", async event => {
   event.preventDefault();
   const submitButton = rsvpForm.querySelector('button[type="submit"]');

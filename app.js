@@ -39,7 +39,14 @@ function selectInvitation(id, refreshList = true) {
   localStorage.setItem(selectedKey, id);
   const form = document.getElementById("editorForm");
   Object.entries(item).forEach(([name, value]) => {
-    if (form.elements[name] && typeof value !== "object") form.elements[name].value = value;
+    if (name === "animations" && typeof value === "string") {
+      const animations = value.split(",").filter(Boolean);
+      form.querySelectorAll('input[name="animation"]').forEach(input => {
+        input.checked = animations.includes(input.value);
+      });
+    } else if (form.elements[name] && typeof value !== "object") {
+      form.elements[name].value = value;
+    }
   });
   currentTheme = item.theme || "sage";
   document.querySelectorAll(".theme-card").forEach(card => card.classList.toggle("active", card.dataset.theme === currentTheme));
@@ -50,6 +57,7 @@ function selectInvitation(id, refreshList = true) {
 
 function collectForm() {
   const data = Object.fromEntries(new FormData(document.getElementById("editorForm")).entries());
+  data.animations = [...document.querySelectorAll('input[name="animation"]:checked')].map(input => input.value).join(",");
   return { id:selectedId, ...defaults, ...data, theme:currentTheme };
 }
 

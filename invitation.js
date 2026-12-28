@@ -36,6 +36,19 @@ function formatTime(value) {
 
 const data = loadData();
 document.body.className = data.theme || "sage";
+const animations = String(data.animations || "fade,slide").split(",").filter(Boolean);
+animations.forEach(animation => document.body.classList.add("animation-" + animation));
+if (animations.includes("petals")) {
+  for (let index = 0; index < 14; index++) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.style.left = (Math.random() * 100) + "vw";
+    petal.style.animationDuration = (7 + Math.random() * 5) + "s";
+    petal.style.animationDelay = (-Math.random() * 12) + "s";
+    petal.style.setProperty("--drift", ((Math.random() * 100) - 50) + "px");
+    document.body.append(petal);
+  }
+}
 document.title = data.title || "Undangan";
 
 const text = (name, value) => { const el = document.getElementById(name); if (el) el.textContent = value || ""; };

@@ -35,6 +35,11 @@ function formatTime(value) {
 }
 
 const data = loadData();
+if (data.active === false) {
+  document.getElementById("app")?.remove();
+  document.body.innerHTML = '<main style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px"><div><h1>Undangan tidak aktif</h1><p>Undangan ini sedang dinonaktifkan oleh pemilik.</p></div></main>';
+  throw new Error("Invitation inactive");
+}
 document.body.className = data.theme || "sage";
 const typography = data.typography || "classic";
 document.body.classList.add("layout-" + typography);
@@ -230,5 +235,72 @@ rsvpForm.addEventListener("submit", async event => {
   rsvpStatus.textContent = data.rsvpEndpoint
     ? "Terima kasih. Konfirmasi Anda sudah dikirim."
     : "Terima kasih. Konfirmasi tersimpan di browser ini.";
+  renderGuestbook();
   submitButton.disabled = false;
 });
+
+function updateCountdown() {
+  const targetValue = data.receptionDate || data.akadDate;
+  if (!targetValue) return;
+  const target = new Date(targetValue + "T00:00:00").getTime();
+  const remaining = Math.max(0, target - Date.now());
+  const day = Math.floor(remaining / 86400000);
+  const hour = Math.floor((remaining % 86400000) / 3600000);
+  const minute = Math.floor((remaining % 3600000) / 60000);
+  const second = Math.floor((remaining % 60000) / 1000);
+  text("countDay", String(day));
+  text("countHour", String(hour).padStart(2,"0"));
+  text("countMinute", String(minute).padStart(2,"0"));
+  text("countSecond", String(second).padStart(2,"0"));
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+if (data.gallery) {
+  const galleryCard = document.getElementById("galleryCard");
+  const galleryGrid = document.getElementById("galleryGrid");
+  galleryCard.hidden = false;
+  galleryGrid.replaceChildren();
+  data.gallery.split(",").map(url => url.trim()).filter(Boolean).forEach(url => {
+    const image = document.createElement("img");
+    image.src = url;
+    image.alt = "Galeri undangan";
+    image.onerror = () => image.remove();
+    galleryGrid.append(image);
+  });
+}
+
+if (data.digitalEnvelope) {
+  const envelopeCard = document.getElementById("envelopeCard");
+  envelopeCard.hidden = false;
+  text("envelopeValue", data.digitalEnvelope);
+}
+
+const visitorKey = "walimah-visitors";
+let visitors = [];
+try { visitors = JSON.parse(localStorage.getItem(visitorKey) || "[]"); } catch (_) {}
+const visitorId = data.id || id || "demo";
+const now = new Date().toISOString();
+visitors.push({ invitationId:visitorId, timestamp:now, guest:guestFromUrl || "" });
+if (visitors.length > 5000) visitors = visitors.slice(-5000);
+localStorage.setItem(visitorKey, JSON.stringify(visitors));
+
+function renderGuestbook() {
+  const list = document.getElementById("guestbookList");
+  list.replaceChildren();
+  const keys = Object.keys(localStorage).filter(key => key.startsWith("walimah-rsvp"));
+  const records = keys.flatMap(key => {
+    try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) { return []; }
+  }).filter(record => record.message && (!record.invitationId || record.invitationId === (data.id || id)));
+  records.slice(-20).reverse().forEach(record => {
+    const item = document.createElement("div");
+    item.className = "guestbook-item";
+    const name = document.createElement("strong");
+    name.textContent = record.name || "Tamu";
+    const message = document.createElement("span");
+    message.textContent = record.message;
+    item.append(name,message);
+    list.append(item);
+  });
+}
+renderGuestbook();

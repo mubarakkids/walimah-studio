@@ -243,8 +243,20 @@
             <label>Judul undangan
               <input name="title" placeholder="Walimatul Ursy">
             </label>
+            <label>Status undangan
+              <select name="active">
+                <option value="true">Aktif</option>
+                <option value="false">Tidak aktif</option>
+              </select>
+            </label>
             <label class="wide">URL foto mempelai
               <input name="photo" type="url" placeholder="https://.../foto.jpg">
+            </label>
+            <label class="wide">Galeri foto (pisahkan URL dengan koma)
+              <textarea name="gallery" rows="3" placeholder="https://.../foto1.jpg, https://.../foto2.jpg"></textarea>
+            </label>
+            <label class="wide">Nomor/tautan amplop digital
+              <input name="digitalEnvelope" placeholder="Nomor rekening atau link pembayaran">
             </label>
             <label class="wide">URL RSVP Google Apps Script
               <input name="rsvpEndpoint" type="url" placeholder="https://script.google.com/macros/s/.../exec">

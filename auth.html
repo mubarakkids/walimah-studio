@@ -23,11 +23,21 @@
     <p class="eyebrow">SELAMAT DATANG KEMBALI</p>
     <h1>Masuk ke akunmu</h1>
     <p>Kelola undangan dan daftar tamu dari satu tempat.</p>
-    <form onsubmit="event.preventDefault();location.href='./'">
+    <form id="authForm">
       <label>Email<input type="email" required placeholder="nama@email.com"></label>
       <label>Kata sandi<input type="password" required placeholder="••••••••"></label>
       <button type="submit">Masuk</button>
     </form>
   </main>
+  <script>
+    const form=document.getElementById("authForm");
+    form.addEventListener("submit",(event)=>{
+      event.preventDefault();
+      const email=form.querySelector('input[type="email"]').value.trim();
+      if(!email)return;
+      localStorage.setItem("walimah-session",JSON.stringify({email,name:email.split("@")[0],role:"user"}));
+      location.href="./dashboard.html";
+    });
+  </script>
 </body>
 </html>

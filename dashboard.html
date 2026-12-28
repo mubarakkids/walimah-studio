@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard — Walimah Studio</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./landing.html">Walimah <span>Studio</span></a>
+      <nav class="side-nav">
+        <a class="active" href="./dashboard.html">Ringkasan</a>
+        <a href="./">Editor undangan</a>
+        <a href="./invitation.html" target="_blank">Lihat undangan</a>
+        <a href="./admin.html">Dashboard admin</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><small>Selamat datang</small><h1>Ringkasan undangan</h1></div>
+        <a class="button" href="./">Buat undangan</a>
+      </header>
+      <section class="stats-grid">
+        <article class="stat-card"><small>Undangan aktif</small><strong id="activeCount">1</strong></article>
+        <article class="stat-card"><small>Total pengunjung</small><strong id="visitorCount">0</strong></article>
+        <article class="stat-card"><small>Konfirmasi hadir</small><strong id="attendingCount">0</strong></article>
+        <article class="stat-card"><small>Ucapan tamu</small><strong id="guestbookCount">0</strong></article>
+      </section>
+      <section class="grid-2">
+        <article class="card">
+          <h2>Undangan saya</h2>
+          <div id="invitationRows"></div>
+        </article>
+        <article class="card">
+          <h2>Template tersedia</h2>
+          <div class="template-grid" id="templateGrid"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

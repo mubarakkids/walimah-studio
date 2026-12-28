@@ -1,0 +1,83 @@
+const storageKey = "walimah-invitations";
+const selectedKey = "walimah-selected";
+const params = new URLSearchParams(location.search);
+const id = params.get("id");
+const demo = {
+  bride: "Wirda Rahmadani", groom: "Muhammad Irham",
+  brideShort: "Wirda", groomShort: "Irham",
+  title: "Walimatul Ursy", guestName: "Bapak/Ibu/Saudara/i",
+  theme: "sage", message: "Dengan memohon rahmat Allah SWT, kami mengundang Anda untuk menghadiri acara pernikahan kami."
+};
+
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+}
+
+function loadData() {
+  let invitations = [];
+  try { invitations = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (_) {}
+  const selected = invitations.find(item => item.id === id)
+    || invitations.find(item => item.id === localStorage.getItem(selectedKey))
+    || invitations[0]
+    || demo;
+  return selected;
+}
+
+function formatDate(value) {
+  if (!value) return "";
+  const date = new Date(value + "T00:00:00");
+  return new Intl.DateTimeFormat("id-ID", { weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(date);
+}
+
+function formatTime(value) {
+  return value ? value + " WIB" : "";
+}
+
+const data = loadData();
+document.body.className = data.theme || "sage";
+document.title = data.title || "Undangan";
+
+const text = (name, value) => { const el = document.getElementById(name); if (el) el.textContent = value || ""; };
+text("title", data.title);
+text("brideShort", data.brideShort || data.bride);
+text("groomShort", data.groomShort || data.groom);
+text("guestName", data.guestName);
+text("message", data.message);
+text("brideName", data.bride);
+text("groomName", data.groom);
+text("brideParents", data.brideParents);
+text("groomParents", data.groomParents);
+text("akadDate", formatDate(data.akadDate) || "Tanggal belum diisi");
+text("akadTime", formatTime(data.akadTime));
+text("akadPlace", data.akadPlace);
+text("receptionDate", formatDate(data.receptionDate) || "Tanggal belum diisi");
+text("receptionTime", formatTime(data.receptionTime));
+text("receptionPlace", data.receptionPlace);
+
+const photoSlot = document.getElementById("photoSlot");
+if (data.photo) {
+  const photo = document.createElement("img");
+  photo.className = "photo";
+  photo.src = data.photo;
+  photo.alt = "Foto mempelai";
+  photo.onerror = () => photo.remove();
+  photoSlot.append(photo);
+} else {
+  const monogram = document.createElement("div");
+  monogram.className = "monogram";
+  monogram.textContent = (data.brideShort || data.bride || "W").charAt(0) + (data.groomShort || data.groom || "I").charAt(0);
+  photoSlot.append(monogram);
+}
+
+const maps = document.getElementById("mapsLink");
+if (data.maps) { maps.hidden = false; maps.href = data.maps; }
+const whatsapp = document.getElementById("whatsappLink");
+if (data.whatsapp) {
+  whatsapp.hidden = false;
+  whatsapp.href = "https://wa.me/" + String(data.whatsapp).replace(/\D/g, "");
+}
+document.getElementById("openInvitation").addEventListener("click", event => {
+  event.currentTarget.remove();
+  document.getElementById("invitationContent").classList.add("open");
+  document.getElementById("invitationContent").scrollIntoView({ behavior:"smooth" });
+});

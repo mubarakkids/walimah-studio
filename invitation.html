@@ -72,6 +72,14 @@
       pointer-events:none;
       background:url("assets/frames/gold-ornament.svg") center/100% 100% no-repeat;
     }
+    main.frame-generated::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:12;
+      pointer-events:none;
+      background:var(--generated-frame) center/100% 100% no-repeat;
+    }
     main.style-watercolor { --accent:#788e73; --gold:#b9a46f; }
     main.style-botanical { --accent:#60785e; --gold:#91a67d; }
     main.style-botanical::after { content:"❧"; position:absolute; right:18px; top:18px; z-index:5; color:rgba(96,120,94,.48); font-size:38px; }
@@ -185,6 +193,7 @@
       </form>
     </section>
   </main>
+  <script src="asset-presets.js"></script>
   <script src="invitation.js"></script>
   <script>
     (function () {

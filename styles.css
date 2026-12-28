@@ -380,6 +380,9 @@ input:focus, textarea:focus {
 .illustration-preview.vintage { background:#e9dcbf; border:3px double #9d8355; color:#725f43; }
 .illustration-preview.artdeco { background:repeating-conic-gradient(from 45deg,#18304a 0 12deg,#d2b66f 12deg 18deg,#18304a 18deg 30deg); color:white; text-shadow:0 1px 3px #18304a; }
 .illustration-preview.local { background:linear-gradient(135deg,#7e3f32,#d8ad70,#3d624d); color:white; }
+.preset-illustration-minimal { background:linear-gradient(135deg,#fff,#dfe3dc); border:1px solid #aeb5aa; }
+.preset-illustration-celestial { background:radial-gradient(circle at 20% 30%,#fff 0 2px,transparent 3px),radial-gradient(circle at 70% 70%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#1c2944,#6f7895); color:white; }
+.preset-illustration-storybook { background:linear-gradient(145deg,#f6ead3,#d8b69d,#fffaf0); border-radius:24px 24px 8px 8px; }
 .mood-picker {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));

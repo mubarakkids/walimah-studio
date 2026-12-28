@@ -32,6 +32,11 @@
     .card { margin:18px 0; padding:22px 16px; border:1px solid color-mix(in srgb,var(--gold) 50%,transparent); border-radius:18px 18px 44px 44px; background:rgba(255,255,255,.5); }
     .card p { margin:5px 0; white-space:pre-line; }
     .ornament { color:var(--gold); letter-spacing:.35em; }
+    .rsvp-card { text-align:left; }
+    .rsvp-card label { display:block; margin:12px 0; color:var(--ink); font-size:12px; font-weight:600; }
+    .rsvp-card input,.rsvp-card select,.rsvp-card textarea { width:100%; margin-top:5px; border:1px solid color-mix(in srgb,var(--gold) 45%,transparent); border-radius:10px; background:rgba(255,255,255,.78); color:var(--ink); padding:10px 12px; font:14px Poppins,system-ui,sans-serif; }
+    .rsvp-card button { width:100%; margin:8px 0 0; border:0; }
+    #rsvpStatus { min-height:22px; text-align:center; font-size:12px; }
   </style>
 </head>
 <body class="sage">
@@ -68,6 +73,32 @@
       </div>
       <a class="action-button" id="mapsLink" href="#" target="_blank" rel="noopener" hidden>Buka lokasi</a>
       <a class="action-button" id="whatsappLink" href="#" target="_blank" rel="noopener" hidden>Konfirmasi via WhatsApp</a>
+      <form class="card rsvp-card" id="rsvpForm">
+        <h2>Konfirmasi kehadiran</h2>
+        <label>Nama tamu
+          <input name="name" required autocomplete="name" placeholder="Nama Anda">
+        </label>
+        <label>Konfirmasi
+          <select name="attendance" required>
+            <option value="hadir">Hadir</option>
+            <option value="tidak-hadir">Tidak hadir</option>
+            <option value="ragu">Masih ragu</option>
+          </select>
+        </label>
+        <label>Jumlah tamu
+          <select name="guests">
+            <option value="1">1 orang</option>
+            <option value="2">2 orang</option>
+            <option value="3">3 orang</option>
+            <option value="4">4 orang</option>
+          </select>
+        </label>
+        <label>Pesan untuk mempelai
+          <textarea name="message" rows="3" placeholder="Ucapan atau doa"></textarea>
+        </label>
+        <button class="open-button" type="submit">Kirim RSVP</button>
+        <p id="rsvpStatus" role="status"></p>
+      </form>
     </section>
   </main>
   <script src="invitation.js"></script>

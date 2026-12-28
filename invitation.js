@@ -81,3 +81,38 @@ document.getElementById("openInvitation").addEventListener("click", event => {
   document.getElementById("invitationContent").classList.add("open");
   document.getElementById("invitationContent").scrollIntoView({ behavior:"smooth" });
 });
+
+const rsvpForm = document.getElementById("rsvpForm");
+const rsvpStatus = document.getElementById("rsvpStatus");
+rsvpForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const submitButton = rsvpForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  rsvpStatus.textContent = "Mengirim...";
+  const payload = Object.fromEntries(new FormData(rsvpForm).entries());
+  payload.invitationId = data.id || id || "";
+  payload.invitationTitle = data.title || "";
+  payload.submittedAt = new Date().toISOString();
+
+  try {
+    if (data.rsvpEndpoint) {
+      await fetch(data.rsvpEndpoint, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    }
+  } catch (_) {}
+
+  const key = "walimah-rsvp-" + (data.id || id || "default");
+  let records = [];
+  try { records = JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) {}
+  records.push(payload);
+  localStorage.setItem(key, JSON.stringify(records));
+  rsvpForm.reset();
+  rsvpStatus.textContent = data.rsvpEndpoint
+    ? "Terima kasih. Konfirmasi Anda sudah dikirim."
+    : "Terima kasih. Konfirmasi tersimpan di browser ini.";
+  submitButton.disabled = false;
+});

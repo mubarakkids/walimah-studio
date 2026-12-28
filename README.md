@@ -10,6 +10,18 @@ Walimah Studio is a lightweight, static wedding invitation studio.
 - Local browser storage
 - Standalone invitation export prepared for static hosting
 - Responsive design
+- RSVP form with Google Sheets storage
+
+## Google Sheets RSVP setup
+
+1. Create or open a Google Spreadsheet.
+2. Open **Extensions > Apps Script**.
+3. Copy the contents of `google-apps-script.js` into the Apps Script editor.
+4. Save and deploy as **New deployment**.
+5. Choose **Web app**, set **Who has access** to **Anyone**, and deploy.
+6. Copy the Web App URL into **Desain > URL RSVP Google Apps Script**.
+
+The first submission automatically creates an `RSVP` sheet with columns for time, invitation, name, attendance, guest count, and message.
 
 ## Run locally
 

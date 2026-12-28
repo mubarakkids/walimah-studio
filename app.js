@@ -12,7 +12,8 @@ const defaults = {
   brideShort: "Wirda",
   guestName: "Bapak/Ibu/Saudara/i",
   theme: "sage",
-  message: "Dengan memohon rahmat Allah SWT, kami mengundang Anda untuk menghadiri acara pernikahan kami."
+  message: "Dengan memohon rahmat Allah SWT, kami mengundang Anda untuk menghadiri acara pernikahan kami.",
+  music: "assets/wedding-nasheed.mp3"
 };
 
 function load() {

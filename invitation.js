@@ -125,6 +125,29 @@ document.getElementById("openInvitation").addEventListener("click", event => {
   document.getElementById("invitationContent").scrollIntoView({ behavior:"smooth" });
 });
 
+const weddingMusic = document.getElementById("weddingMusic");
+const musicControl = document.getElementById("musicControl");
+if (data.music) weddingMusic.src = data.music;
+
+async function toggleMusic() {
+  if (weddingMusic.paused) {
+    try {
+      await weddingMusic.play();
+      musicControl.textContent = "Ⅱ";
+      musicControl.setAttribute("aria-label", "Jeda musik");
+    } catch (_) {}
+  } else {
+    weddingMusic.pause();
+    musicControl.textContent = "♪";
+    musicControl.setAttribute("aria-label", "Putar musik");
+  }
+}
+
+document.getElementById("openInvitation").addEventListener("click", () => {
+  toggleMusic();
+});
+musicControl.addEventListener("click", toggleMusic);
+
 const rsvpForm = document.getElementById("rsvpForm");
 const rsvpStatus = document.getElementById("rsvpStatus");
 const rsvpName = rsvpForm.elements.name;

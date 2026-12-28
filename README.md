@@ -24,6 +24,7 @@ Walimah Studio is a lightweight, static wedding invitation studio.
 - Code-generated HTML/CSS/SVG asset presets for backgrounds, frames, and illustrations
 - Manual desktop uploads for backgrounds, frames, couple photos, and music (maximum 20 MB per asset)
 - Custom color palette applied across every selected preset
+- Editorial landing page and authentication-style page inspired by OpenInvite
 
 ## Google Sheets RSVP setup
 

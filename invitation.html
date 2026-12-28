@@ -64,6 +64,18 @@
     main.frame-botanical::before { content:""; position:absolute; inset:18px; z-index:2; pointer-events:none; border:2px solid rgba(130,151,120,.65); border-radius:70px 70px 18px 18px; }
     main.frame-arch { border-radius:90px 90px 0 0; box-shadow:inset 0 0 0 9px #fffdf8,inset 0 0 0 11px #b79c65; }
     main.frame-ornament { box-shadow:inset 0 0 0 8px #fdf9ef,inset 0 0 0 11px #6b5d85,inset 0 0 0 16px #fdf9ef,inset 0 0 0 18px #b9a9ce; }
+    main.style-watercolor { --accent:#788e73; --gold:#b9a46f; }
+    main.style-botanical { --accent:#60785e; --gold:#91a67d; }
+    main.style-botanical::after { content:"❧"; position:absolute; right:18px; top:18px; z-index:5; color:rgba(96,120,94,.48); font-size:38px; }
+    main.style-lineart { --accent:#68766d; --gold:#a8b0a4; }
+    main.style-lineart .card { border-radius:0; border-width:1px; }
+    main.style-editorial { --accent:#6f665d; --gold:#a99b87; }
+    main.style-editorial .photo,.main.style-editorial .monogram { border-radius:70% 70% 12px 12px; }
+    main.style-vintage { --accent:#826d4d; --gold:#9d8355; filter:sepia(.08); }
+    main.style-vintage .card { border-style:double; border-width:4px; }
+    main.style-artdeco { --accent:#18304a; --gold:#d2b66f; }
+    main.style-artdeco .card { border:2px solid var(--gold); border-radius:0; }
+    main.style-local { --accent:#7e3f32; --gold:#d8ad70; }
     .animation-fade .cover,.animation-fade .content.open .card,
     .animation-fade .content.open > p { animation:fadeIn .9s ease both; }
     .animation-slide .cover h1,.animation-slide .content.open .card { animation:slideUp .8s ease both; }
